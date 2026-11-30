@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Logic · IOAI Stage 1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Reasoning step by step without making jumps that aren&#x27;t justified: implications, negations, knights and knaves, ordering puzzles, calendars and number patterns.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-topic="logic" style="--topic: var(--t-logic)">
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html">IOAI <span>Stage 1</span></a><nav class="tabs" aria-label="Topics"><a href="combinatorics.html" style="--topic: var(--t-comb)">Combinatorics</a><a href="probability.html" style="--topic: var(--t-prob)">Probability</a><a href="statistics.html" style="--topic: var(--t-stats)">Statistics</a><a href="logic.html" style="--topic: var(--t-logic)" aria-current="page">Logic</a><a href="python.html" style="--topic: var(--t-py)">Python</a><a href="ai.html" style="--topic: var(--t-ai)">Artificial Intelligence</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+<div class="eyebrow">Topic 4 of 6</div>
+<h1>Logic</h1>
+<p class="lead">Reasoning step by step without making jumps that aren't justified: implications, negations, knights and knaves, ordering puzzles, calendars and number patterns.</p>
+<div class="facts"><span>45 test questions</span><span>18 easy · 15 medium · 12 hard</span><span>≈ 8 per 50-question test</span></div>
+</section>
+<div class="layout">
+<aside class="toc"><strong>On this page</strong><ol><li><a href="#implication">If–then statements</a></li><li><a href="#quantifiers">All, some, none, and negation</a></li><li><a href="#knights">Knights and knaves</a></li><li><a href="#arrangement">Ordering and assignment puzzles</a></li><li><a href="#calendar">Calendars, clocks and remainders</a></li><li><a href="#sequences">Number patterns</a></li><li><a href="#puzzles">Classic puzzles</a></li><li><a href="#code">Brute force with code</a></li><li><a href="#strategy">Strategy checklist</a></li><li><a href="#practice-tests">Practice: test questions</a></li></ol></aside>
+<div class="content">
+<h2 id="implication">If–then statements</h2>
+<p>"If P, then Q" (written P → Q) is false in exactly one case: P is true and Q is false.</p>
+<div class="table-wrap"><table>
+<tr><th>P</th><th>Q</th><th>P → Q</th></tr>
+<tr><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>T</td><td>F</td><td><b>F</b></td></tr>
+<tr><td>F</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>F</td><td>T</td></tr>
+</table></div>
+<p>From one implication you can build three related statements. Only one of them means the same thing:</p>
+<div class="cheat">
+  <div><b>Contrapositive ✓ equivalent</b>If not Q, then not P.</div>
+  <div><b>Converse ✗ not equivalent</b>If Q, then P.</div>
+  <div><b>Inverse ✗ not equivalent</b>If not P, then not Q.</div>
+</div>
+<div class="example"><span class="label">Example · from Variant 1</span>
+<p>"If a number is divisible by 6, then it is divisible by 3." The equivalent statement is the contrapositive: <b>"If a number is not divisible by 3, it is not divisible by 6."</b> The converse ("divisible by 3 → divisible by 6") is false: 9 is a counterexample.</p>
+</div>
+<h3>Valid and invalid conclusions</h3>
+<div class="cheat">
+  <div><b>Modus ponens ✓</b>P → Q, and P is true. So Q.</div>
+  <div><b>Modus tollens ✓</b>P → Q, and Q is false. So P is false.</div>
+  <div><b>Affirming the consequent ✗</b>P → Q, and Q is true. Nothing follows about P.</div>
+  <div><b>Denying the antecedent ✗</b>P → Q, and P is false. Nothing follows about Q.</div>
+</div>
+<div class="example"><span class="label">Example · from Variant 1</span>
+<p>"If it rains, the match is cancelled." The match was not cancelled. By modus tollens: <b>it did not rain</b>.</p>
+<p>Chains work too: "Alarm → Ali wakes. Ali wakes → goes to school." Ali didn't go to school, so he didn't wake up, so the alarm didn't ring.</p>
+</div>
+<div class="example"><span class="label">Example · what disproves a statement</span>
+<p>"Every student who passed the exam studied." It is disproved only by a student who <b>passed but did not study</b>. A student who studied and failed doesn't contradict it.</p>
+</div>
+
+<h2 id="quantifiers">All, some, none, and negation</h2>
+<div class="table-wrap"><table>
+<tr><th>Statement</th><th>Its negation</th></tr>
+<tr><td>All A are B</td><td>Some A is not B</td></tr>
+<tr><td>Some A is B</td><td>No A is B</td></tr>
+<tr><td>P and Q</td><td>not P or not Q</td></tr>
+<tr><td>P or Q</td><td>not P and not Q</td></tr>
+</table></div>
+<p>The last two rows are De Morgan's laws.</p>
+<div class="trap"><span class="label">Common trap</span>
+<p>The negation of "All students passed" is "<b>At least one student did not pass</b>", not "No student passed". "Not all birds can fly" means "some birds cannot fly".</p>
+</div>
+<h3>Syllogisms: draw circles</h3>
+<p>Draw each category as a circle (an Euler diagram) and check whether the conclusion holds in every possible drawing.</p>
+<div class="example"><span class="label">Examples</span>
+<ul>
+<li>"No cats are dogs. All puppies are dogs." The puppy circle is inside the dog circle, which doesn't touch the cat circle. So <b>no puppies are cats</b>.</li>
+<li>"Some engineers are artists. All artists are creative." The engineers who are artists sit inside the creative circle. So <b>some engineers are creative</b>. "All engineers are creative" does not follow.</li>
+</ul>
+</div>
+<h3>Counting truth-table rows</h3>
+<p>For how many of the 8 assignments of p, q, r is (p → q) ∧ (q → r) true? Both arrows fail only when a T is followed by an F along p, q, r. The good rows are FFF, FFT, FTT, TTT: <b>4</b>.</p>
+
+<h2 id="knights">Knights and knaves</h2>
+<p>Knights always tell the truth; knaves always lie. The method: <b>assume a type for one person, follow the consequences, and throw out any assumption that leads to a contradiction.</b></p>
+<div class="example"><span class="label">Example · from Variant 1</span>
+<p>A says: "We are both knaves."</p>
+<ul>
+<li>If A were a knight, the statement would be true, so A would be a knave. Contradiction.</li>
+<li>So A is a knave and the statement is false: they are not both knaves. Since A is a knave, <b>B is a knight</b>.</li>
+</ul>
+</div>
+<div class="example"><span class="label">Example · from Variant 1, Q47 (ten people)</span>
+<p>Person k says "Exactly k people here are knaves", for k = 1 to 10.</p>
+<ul>
+<li>The statements contradict each other, so at most one person tells the truth.</li>
+<li>If nobody is a knight, there are 10 knaves, which makes person 10's statement true. Contradiction.</li>
+<li>So exactly one knight and 9 knaves. The knight's statement "exactly k knaves" must say 9: <b>person 9</b>.</li>
+</ul>
+</div>
+<div class="example"><span class="label">Example · same type</span>
+<p>A: "B is a knave." B: "A and I are the same type."</p>
+<p>If A is a knight, B is a knave, so B's claim is false; they are different, which is consistent. If A is a knave, B is a knight, so B's claim is true and they are the same type, but they are different. Contradiction. Answer: <b>A knight, B knave</b>.</p>
+</div>
+<div class="trap"><span class="label">Useful facts</span>
+<p>Nobody can say "I am a knave". A knight would be lying, and a knave would be telling the truth. Statements that would make that true usually decide a puzzle.</p>
+</div>
+
+<h2 id="arrangement">Ordering and assignment puzzles</h2>
+<p>Turn each sentence into a symbol (A &gt; B, "D immediately after E") and draw a line or a grid.</p>
+<div class="example"><span class="label">Example · from Variant 1</span>
+<p>Aziz &gt; Bobur, Sardor &lt; Bobur, Diyor &gt; Aziz (in height). Line them up: Diyor &gt; Aziz &gt; Bobur &gt; Sardor. Shortest: <b>Sardor</b>.</p>
+</div>
+<div class="example"><span class="label">Example · a grid for who owns what</span>
+<p>Make a table with people as rows and pets as columns. Cross out each impossible cell from the clues; when a row or column has only one cell left, fill it in and cross out the rest of that row and column.</p>
+</div>
+<div class="example"><span class="label">Example · exactly one statement is true</span>
+<p>Try each possibility for where the ball is, and count how many statements become true. Keep only the possibility where the count matches the rule.</p>
+</div>
+
+<h2 id="calendar">Calendars, clocks and remainders</h2>
+<p>Days of the week repeat every 7 days, so only the remainder after dividing by 7 matters.</p>
+<div class="example"><span class="label">Example · from Variant 1</span>
+<p>Today is Wednesday. 100 = 14·7 + 2, so 100 days later is 2 days after Wednesday: <b>Friday</b>.</p>
+<p>A 365-day year starting on Monday: 365 = 52·7 + 1, so there are 52 full weeks plus one extra day, which is a Monday. That year has <b>53 Mondays</b>.</p>
+</div>
+<h3>Clock angles</h3>
+<div class="formula">minute hand: 6° per minute        hour hand: 30° per hour + 0.5° per minute
+angle at h:m = |30h − 5.5m|   (if it's over 180°, subtract it from 360°)</div>
+<p>At 3:15: |90 − 82.5| = <b>7.5°</b>. The hour hand has moved a quarter of the way from 3 to 4.</p>
+
+<h2 id="sequences">Number patterns</h2>
+<p>Try these in order: differences, ratios, known sequences, "×2 plus something".</p>
+<div class="table-wrap"><table>
+<tr><th>Sequence</th><th>Rule</th><th>Next</th></tr>
+<tr><td>2, 6, 12, 20, 30</td><td>differences 4, 6, 8, 10 (n(n+1))</td><td>42</td></tr>
+<tr><td>1, 1, 2, 3, 5, 8, 13</td><td>Fibonacci: add the previous two</td><td>21</td></tr>
+<tr><td>3, 5, 9, 17, 33</td><td>×2 − 1 (2ⁿ + 1)</td><td>65</td></tr>
+<tr><td>2, 5, 11, 23, 47</td><td>×2 + 1</td><td>95</td></tr>
+<tr><td>1, 4, 10, 20, 35</td><td>sums of triangular numbers (tetrahedral)</td><td>56</td></tr>
+<tr><td>3, 4, 8, 17, 33</td><td>differences 1, 4, 9, 16 (squares)</td><td>58</td></tr>
+</table></div>
+
+<h2 id="puzzles">Classic puzzles</h2>
+<div class="example"><span class="label">Rates · 3 machines, 3 toys, 3 minutes</span>
+<p>One machine makes one toy in 3 minutes. 9 machines make 9 toys in the same <b>3 minutes</b>.</p>
+</div>
+<div class="example"><span class="label">Weighing · 12 coins, one lighter</span>
+<p>Each weighing has 3 outcomes (left, right, balance), so k weighings can tell apart at most 3ᵏ cases. 3² = 9 &lt; 12 ≤ 27 = 3³: <b>3 weighings</b>.</p>
+</div>
+<div class="example"><span class="label">Mislabelled boxes</span>
+<p>Boxes "Apples", "Oranges", "Mixed", every label wrong. Take one fruit from the box labelled "Mixed". It isn't mixed, so if you get an apple it is the apple box. The other two are then forced, because their labels are also wrong. <b>One fruit</b> is enough.</p>
+</div>
+<div class="example"><span class="label">Painted cube</span>
+<p>A painted 3×3×3 cube is cut into 27 small cubes. 3 painted faces: 8 corners. 2 faces: 12 edges × 1 = 12. 1 face: 6 faces × 1 = 6. 0 faces: 1 (the centre).</p>
+</div>
+<div class="example"><span class="label">Handshake degrees</span>
+<p>6 people each shake hands with exactly 3 others. Each handshake involves 2 people, so there are 6·3/2 = <b>9</b> handshakes.</p>
+</div>
+<div class="example"><span class="label">Round-robin tournament</span>
+<p>10 teams each play every other team once: C(10, 2) = 45 games. A win gives 3 points in total and a draw gives 2 in total, so the total points range from 90 (all draws) to 135 (no draws).</p>
+</div>
+
+<h2 id="code">Brute force with code</h2>
+<p>Any knights-and-knaves puzzle can be checked by trying every assignment.</p>
+<pre class="run">from itertools import product
+
+# Variant 1, Q47: person k says "exactly k people are knaves"
+for types in product([True, False], repeat=10):       # True = knight
+    knaves = types.count(False)
+    ok = all(t == (knaves == k + 1) for k, t in enumerate(types))
+    if ok:
+        print("knights:", [k + 1 for k, t in enumerate(types) if t])
+</pre>
+<pre class="run"># A: "B is a knave."  B: "A and I are the same type."
+for A, B in [(a, b) for a in (True, False) for b in (True, False)]:
+    says_A = (B == False)
+    says_B = (A == B)
+    if says_A == A and says_B == B:      # a knight's words are true, a knave's are false
+        print("A knight" if A else "A knave", "/", "B knight" if B else "B knave")
+</pre>
+
+<h2 id="strategy">Strategy checklist</h2>
+<ol>
+<li>Translate the words into symbols before reasoning.</li>
+<li>For "if…then", remember only the contrapositive is equivalent.</li>
+<li>For negations, "all" becomes "some… not".</li>
+<li>For knights and knaves, assume and look for a contradiction.</li>
+<li>For cycles (days, clocks), work with remainders.</li>
+</ol>
+<details class="try"><summary>Try it: the day before yesterday was Thursday. What day is the day after tomorrow?</summary>
+<p>Today is Saturday (Thursday + 2). The day after tomorrow is Saturday + 2 = <b>Monday</b>.</p></details>
+<details class="try"><summary>Try it: A says "B is lying", B says "C is lying", C says "A and B are both lying". Who tells the truth?</summary>
+<p>Suppose C is truthful; then A and B both lie. But B lying means C is truthful, and A lying means B is truthful. Contradiction. So C lies, and B (who says C lies) is truthful, so A is lying. Check C: "A and B both lie" is false because B is truthful. Consistent. Only <b>B</b> tells the truth.</p></details>
+<h2 id="practice-tests">Practice: test questions</h2>
+<p>All 45 Logic questions from the six practice variants, with the official solutions. Pick an answer to check it. Your answers are saved in this browser.</p>
+<div id="practice"></div>
+</div>
+</div>
+<footer class="footer">Built from the IOAI Uzbekistan National Selection Stage 1 practice papers · <a href="index.html">All topics</a></footer>
+</main>
+<script src="assets/practice.js"></script>
+<script src="assets/runner.js"></script>
+</body>
+</html>

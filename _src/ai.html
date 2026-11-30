@@ -1,0 +1,273 @@
+<!--{"slug":"ai","topic":"ai","name":"Artificial Intelligence","lead":"The core ideas of machine learning: types of learning, training and testing, overfitting, gradient descent, neurons and networks, evaluation metrics, k-NN, k-means and decision trees. Each idea comes with a small calculation like the ones on the test."}-->
+
+<h2 id="types">Types of machine learning</h2>
+<div class="cheat">
+  <div><b>Supervised learning</b>Learn from examples with known answers (labels). Classification predicts a category (spam / not spam); regression predicts a number (a house price).</div>
+  <div><b>Unsupervised learning</b>No labels: find structure. Clustering (group customers), dimensionality reduction (compress images), anomaly detection (unusual sensor readings).</div>
+  <div><b>Reinforcement learning</b>An agent acts in an environment and learns from rewards (games, robots).</div>
+</div>
+<div class="example"><span class="label">Examples · from the tests</span>
+<ul>
+<li>Predicting house prices from past sales with known prices → <b>supervised, regression</b>.</li>
+<li>Grouping customers by purchase habits → <b>unsupervised, clustering</b>.</li>
+<li>Deciding whether an email is spam → <b>classification</b>. Predicting tomorrow's temperature → <b>regression</b>.</li>
+</ul>
+</div>
+<h3>Words you must know</h3>
+<div class="cheat">
+  <div><b>Feature</b>An input variable describing an example (age, pixel brightness).</div>
+  <div><b>Label / target</b>The answer the model should predict.</div>
+  <div><b>Parameter</b>Learned from the data during training (weights, biases).</div>
+  <div><b>Hyperparameter</b>Chosen before training: learning rate, k in k-NN, number of layers, number of epochs.</div>
+</div>
+
+<h2 id="data-splits">Training, validation and test sets</h2>
+<ul>
+<li><b>Training set</b>: the model's weights are learned from it.</li>
+<li><b>Validation set</b>: used to choose hyperparameters and decide when to stop training.</li>
+<li><b>Test set</b>: used once at the end to estimate performance on unseen data. A model must never learn from it.</li>
+</ul>
+<p><b>k-fold cross-validation</b> splits the training data into k parts and trains k times, each time validating on a different part. With 800 training examples and 5 folds, each run trains on 640 and validates on 160.</p>
+<div class="trap"><span class="label">Data leakage</span>
+<p>Leakage means information from the test set (or from the future) gets into training. Examples: normalising with statistics computed on the whole dataset before splitting, having duplicate rows in both sets, or using a feature that is only known after the event you're predicting. The model then looks better than it really is.</p>
+</div>
+
+<h2 id="fitting">Overfitting and underfitting</h2>
+<div class="table-wrap"><table>
+<tr><th></th><th>Training error</th><th>Test error</th><th>Meaning</th></tr>
+<tr><td><b>Underfitting</b></td><td>high</td><td>high</td><td>The model is too simple to capture the pattern.</td></tr>
+<tr><td><b>Good fit</b></td><td>low</td><td>low</td><td>It generalises.</td></tr>
+<tr><td><b>Overfitting</b></td><td>very low</td><td>high</td><td>It memorised the training data, including noise.</td></tr>
+</table></div>
+<p>A model with 2% training error and 25% test error is overfitting. If the training loss keeps falling but the validation loss starts rising after epoch 12, the model starts overfitting at that point, and <b>early stopping</b> would stop there.</p>
+<div class="cheat">
+  <div><b>Reduces overfitting ✓</b>More training data · L2/L1 regularization · dropout · early stopping · a simpler model · data augmentation</div>
+  <div><b>Increases overfitting ✗</b>More layers and neurons · training for many more epochs · using less data · more features without more data</div>
+</div>
+<p><b>L2 regularization</b> adds λ·Σw² to the loss, which penalises large weights and makes the model smoother.</p>
+
+<h2 id="gradient-descent">Gradient descent</h2>
+<p>Training means finding weights that make the loss small. Gradient descent repeatedly takes a small step downhill:</p>
+<div class="formula">w_new = w − η · f′(w)          η (eta) = learning rate</div>
+<div class="example"><span class="label">Example · from Variant 1</span>
+<p>Minimise f(w) = (w − 3)², so f′(w) = 2(w − 3). Start at w = 0 with η = 0.1.</p>
+<ol>
+<li>f′(0) = −6, so w = 0 − 0.1·(−6) = 0.6</li>
+<li>f′(0.6) = −4.8, so w = 0.6 + 0.48 = <b>1.08</b></li>
+</ol>
+<p>Each step moves w towards the minimum at w = 3.</p>
+</div>
+<div class="example"><span class="label">Example · two weights</span>
+<p>f(w₁, w₂) = w₁² + 3w₂², gradient (2w₁, 6w₂). From (2, 1) with η = 0.1: the gradient is (4, 6), so the new point is (2 − 0.4, 1 − 0.6) = (1.6, 0.4).</p>
+</div>
+<ul>
+<li><b>Learning rate too large</b>: the steps overshoot and the loss can oscillate or diverge.</li>
+<li><b>Too small</b>: training is very slow.</li>
+<li><b>Epoch</b>: one pass over all the training data. With 1000 examples, batches of 50 and 4 epochs there are 1000/50 · 4 = <b>80</b> weight updates.</li>
+</ul>
+<pre class="run">def grad_descent(df, w, lr, steps):
+    for step in range(1, steps + 1):
+        w = w - lr * df(w)
+        print(f"step {step}: w = {w:.4f}")
+    return w
+
+grad_descent(lambda w: 2 * (w - 3), w=0, lr=0.1, steps=5)
+print("too large a learning rate:")
+grad_descent(lambda w: 2 * (w - 3), w=0, lr=1.1, steps=5)   # diverges
+</pre>
+
+<h2 id="neurons">Neurons and activation functions</h2>
+<p>A neuron computes a weighted sum of its inputs plus a bias, then applies an activation function:</p>
+<div class="formula">z = w₁x₁ + w₂x₂ + … + b         output = g(z)</div>
+<div class="table-wrap"><table>
+<tr><th>Activation</th><th>Formula</th><th>Output range</th><th>Key value</th></tr>
+<tr><td>ReLU</td><td>max(0, z)</td><td>[0, ∞)</td><td>ReLU(−3) = 0, ReLU(2) = 2</td></tr>
+<tr><td>Sigmoid</td><td>1 / (1 + e^(−z))</td><td>(0, 1)</td><td>σ(0) = 0.5</td></tr>
+<tr><td>tanh</td><td>(eᶻ − e⁻ᶻ)/(eᶻ + e⁻ᶻ)</td><td>(−1, 1)</td><td>tanh(0) = 0</td></tr>
+<tr><td>Softmax</td><td>e^(zᵢ) / Σ e^(zⱼ)</td><td>probabilities summing to 1</td><td>used for the output of multi-class models</td></tr>
+</table></div>
+<div class="example"><span class="label">Examples</span>
+<ul>
+<li>Weights (2, −1), bias 1, ReLU, input (1, 3): z = 2 − 3 + 1 = 0, output <b>0</b>.</li>
+<li>Softmax of (0, 0, ln 2): e⁰ = 1, 1, and e^(ln 2) = 2. Total 4, so the probabilities are <b>(1/4, 1/4, 1/2)</b>.</li>
+<li>Logistic regression outputs σ(z) = 0.8. Solve 1/(1 + e⁻ᶻ) = 0.8, so e⁻ᶻ = 1/4 and z = <b>ln 4 ≈ 1.386</b>. In general z = ln(p / (1 − p)).</li>
+<li>A layer ReLU(Wx + b) with W = [[1, −1], [2, 0]], b = (−2, −3), x = (2, 1): Wx = (1, 4), plus b gives (−1, 1), and ReLU gives <b>(0, 1)</b>.</li>
+</ul>
+</div>
+<h3>The perceptron</h3>
+<p>A perceptron outputs 1 if w·x + b &gt; 0, otherwise 0. When it makes a mistake it updates w ← w + η(y − ŷ)x and b ← b + η(y − ŷ). A single perceptron can only separate classes with a straight line, so it can learn AND and OR but not XOR.</p>
+
+<h2 id="parameters">Counting parameters</h2>
+<p>A fully connected layer from n inputs to m neurons has n·m weights and m biases:</p>
+<div class="formula">parameters of one layer = n·m + m = (n + 1)·m</div>
+<div class="table-wrap"><table>
+<tr><th>Network</th><th>Calculation</th><th>Total</th></tr>
+<tr><td>4 → 8 → 3</td><td>(4·8 + 8) + (8·3 + 3) = 40 + 27</td><td>67</td></tr>
+<tr><td>3 → 5 → 2</td><td>(3·5 + 5) + (5·2 + 2) = 20 + 12</td><td>32</td></tr>
+<tr><td>6 → 4 → 4 → 1</td><td>28 + 20 + 5</td><td>53</td></tr>
+<tr><td>28×28 image → 10</td><td>784·10 + 10</td><td>7850</td></tr>
+</table></div>
+<pre class="run">def count_params(sizes):
+    return sum((a + 1) * b for a, b in zip(sizes, sizes[1:]))
+print(count_params([4, 8, 3]), count_params([6, 4, 4, 1]), count_params([784, 10]))
+
+# a forward pass through a tiny network, by hand
+import math
+relu = lambda v: [max(0, x) for x in v]
+def layer(W, b, x):
+    return [sum(w * xi for w, xi in zip(row, x)) + bi for row, bi in zip(W, b)]
+h = relu(layer([[1, -1], [2, 0]], [-2, -3], [2, 1]))
+print("hidden:", h)
+scores = [0, 0, math.log(2)]
+exps = [math.exp(s) for s in scores]
+print("softmax:", [round(e / sum(exps), 3) for e in exps])
+</pre>
+
+<h2 id="metrics">Evaluating classifiers</h2>
+<p>For a binary classifier, compare its predictions with the truth in a <b>confusion matrix</b>:</p>
+<div class="table-wrap"><table>
+<tr><th></th><th>Predicted positive</th><th>Predicted negative</th></tr>
+<tr><th>Actually positive</th><td>TP (true positive)</td><td>FN (false negative, missed)</td></tr>
+<tr><th>Actually negative</th><td>FP (false positive, false alarm)</td><td>TN (true negative)</td></tr>
+</table></div>
+<div class="formula">accuracy  = (TP + TN) / total
+precision = TP / (TP + FP)      of everything predicted positive, how much was right?
+recall    = TP / (TP + FN)      of all real positives, how many did we find?
+F1        = 2 · P · R / (P + R)  harmonic mean of precision and recall</div>
+<div class="example"><span class="label">Example · from Variant 1</span>
+<p>TP = 40, FP = 10, FN = 20, TN = 30. Precision = 40/50 = <b>0.80</b>. Recall = 40/60 ≈ 0.67. Accuracy = 70/100 = 0.70. F1 = 2·0.8·0.667/1.467 ≈ 0.73.</p>
+<p>Precision 0.6 and recall 0.9: F1 = 2·0.54/1.5 = <b>0.72</b>.</p>
+</div>
+<div class="trap"><span class="label">The accuracy trap</span>
+<p>If 99% of transactions are legitimate, a model that always says "legitimate" gets 99% accuracy and catches no fraud at all. On imbalanced data, look at precision, recall and F1.</p>
+</div>
+<ul>
+<li>In cancer screening the worst error is a <b>false negative</b> (missing a sick patient), so recall matters most.</li>
+<li>In a spam filter a false positive (a real email sent to spam) is costly, so precision matters.</li>
+<li>The <b>ROC curve</b> plots the true-positive rate against the false-positive rate for every threshold. <b>AUC</b> is the probability that a random positive gets a higher score than a random negative: 1 is perfect, 0.5 is guessing.</li>
+</ul>
+<h3>Regression metrics</h3>
+<div class="formula">MSE = average of (prediction − truth)²      MAE = average of |prediction − truth|</div>
+<p>Predictions 3, 5, 2 for true values 2, 5, 4: errors 1, 0, −2. MSE = (1 + 0 + 4)/3 = <b>5/3</b>; MAE = 3/3 = 1. Accuracy makes no sense for regression.</p>
+<pre class="run">def metrics(tp, fp, fn, tn):
+    p = tp / (tp + fp); r = tp / (tp + fn)
+    return dict(accuracy=(tp + tn) / (tp + fp + fn + tn), precision=round(p, 3),
+                recall=round(r, 3), f1=round(2 * p * r / (p + r), 3))
+print(metrics(40, 10, 20, 30))
+print(metrics(30, 20, 10, 40))
+</pre>
+
+<h2 id="knn">k-nearest neighbours (k-NN)</h2>
+<p>To classify a new point, find the k training points closest to it and take a majority vote. There is no training phase: the model just stores the data.</p>
+<div class="example"><span class="label">Example · from Variant 1</span>
+<p>Class A at x = 1, 2. Class B at x = 3.5, 6, 7. Classify x = 3.</p>
+<p>Distances: 3.5 → 0.5 (B), 2 → 1 (A), 1 → 2 (A), 6 → 3 (B), 7 → 4 (B).</p>
+<ul>
+<li>k = 1: nearest is B → <b>B</b></li>
+<li>k = 3: B, A, A → <b>A</b></li>
+<li>k = 5: 2 A and 3 B → <b>B</b></li>
+</ul>
+</div>
+<ul>
+<li>Small k: very flexible, sensitive to noise (can overfit). Large k: smoother, and as k approaches the size of the dataset it always predicts the majority class (underfits).</li>
+<li>k-NN uses distances, so features must be on similar scales: <b>normalise</b> or <b>standardise</b> first. Otherwise income (0–100 000) would completely drown out age (0–100).</li>
+</ul>
+<pre class="run">def knn(train, x, k):
+    near = sorted(train, key=lambda p: abs(p[0] - x))[:k]
+    labels = [lab for _, lab in near]
+    return max(set(labels), key=labels.count)
+
+train = [(1, "A"), (2, "A"), (3.5, "B"), (6, "B"), (7, "B")]
+print([knn(train, 3, k) for k in (1, 3, 5)])    # ['B', 'A', 'B']
+</pre>
+
+<h2 id="kmeans">k-means clustering</h2>
+<p>k-means is unsupervised. Repeat two steps until nothing changes:</p>
+<ol>
+<li><b>Assign</b> each point to the nearest centroid.</li>
+<li><b>Update</b> each centroid to the mean of its points.</li>
+</ol>
+<div class="example"><span class="label">Example</span>
+<p>Points 1, 2, 3, 10, 11, 12 with starting centroids 2 and 5.</p>
+<ul>
+<li>Assign: 1, 2, 3 are closer to 2; 10, 11, 12 are closer to 5.</li>
+<li>Update: centroids become 2 and 11.</li>
+<li>Assign again: nothing changes, so the algorithm stops with centroids <b>2 and 11</b>.</li>
+</ul>
+<p>The quality is measured by the within-cluster sum of squares. For clusters {0, 2} and {6, 8} the centroids are 1 and 7, and the sum is 1 + 1 + 1 + 1 = 4.</p>
+</div>
+<pre class="run">points = [1, 2, 3, 10, 11, 12]
+c = [2, 5]
+for it in range(10):
+    groups = [[p for p in points if abs(p - c[0]) &lt;= abs(p - c[1])],
+              [p for p in points if abs(p - c[0]) &gt; abs(p - c[1])]]
+    new = [sum(g) / len(g) for g in groups]
+    print("iteration", it + 1, "groups", groups, "centroids", new)
+    if new == c:
+        break
+    c = new
+</pre>
+
+<h2 id="trees">Decision trees: Gini and entropy</h2>
+<p>A decision tree splits the data with yes/no questions. A good split makes the children <b>pure</b> (mostly one class). Purity is measured with:</p>
+<div class="formula">Gini impurity  G = 1 − Σ pᵢ²            0 = pure; 0.5 = 50/50 with two classes
+Entropy        H = −Σ pᵢ · log₂ pᵢ       0 = pure; 1 bit = 50/50 with two classes
+After a split: weighted average = Σ (child size / parent size) · child impurity
+Information gain = parent impurity − weighted child impurity</div>
+<div class="example"><span class="label">Example · from Variant 1, Q50</span>
+<p>Parent: 5 positive, 5 negative (G = 0.5). Left child: 4 positive, 0 negative, so G = 0. Right child: 1 positive, 5 negative, so G = 1 − (1/6)² − (5/6)² = 1 − 26/36 = 10/36 = 5/18.</p>
+<p>Weighted: (4/10)·0 + (6/10)·(5/18) = <b>1/6</b>. The impurity fell from 1/2 to 1/6, so this is a good split.</p>
+</div>
+<div class="example"><span class="label">More examples</span>
+<ul>
+<li>3 "yes" and 1 "no": G = 1 − (9/16 + 1/16) = <b>3/8</b>.</li>
+<li>4 A, 2 B, 2 C: H = −(½ log₂ ½ + 2·¼ log₂ ¼) = 0.5 + 1 = <b>1.5 bits</b>.</li>
+</ul>
+</div>
+<pre class="run">from fractions import Fraction as F
+from math import log2
+
+def gini(counts):
+    n = sum(counts)
+    return 1 - sum(F(c, n) ** 2 for c in counts)
+
+def entropy(counts):
+    n = sum(counts)
+    return -sum(c / n * log2(c / n) for c in counts if c)
+
+def weighted(children, f):
+    n = sum(sum(c) for c in children)
+    return sum(F(sum(c), n) * f(c) for c in children)
+
+print(gini([5, 5]), weighted([[4, 0], [1, 5]], gini))   # 1/2 → 1/6
+print(gini([3, 1]), entropy([4, 2, 2]))                 # 3/8, 1.5
+</pre>
+
+<h2 id="preprocessing">Preparing data</h2>
+<div class="cheat">
+  <div><b>Min-max normalisation</b>x′ = (x − min)/(max − min), giving values in [0, 1]</div>
+  <div><b>Standardisation</b>z = (x − mean)/SD, giving mean 0 and SD 1</div>
+  <div><b>One-hot encoding</b>A category such as colour ∈ {red, green, blue} becomes three 0/1 columns</div>
+  <div><b>Missing values</b>Drop the rows, or fill with the mean, median or most common value</div>
+</div>
+<p>Compute these statistics on the training set only, then apply them to the validation and test sets, to avoid leakage.</p>
+
+<h2 id="linear">Linear and logistic regression</h2>
+<ul>
+<li><b>Linear regression</b> predicts a number: ŷ = w·x + b, trained by minimising MSE. A line through the origin fitted to (1, 1), (2, 3), (3, 4) has w = Σxy/Σx² = 19/14.</li>
+<li><b>Logistic regression</b> predicts a probability for classification: p = σ(w·x + b). Predict class 1 if p ≥ 0.5, which is the same as z ≥ 0. It is trained by minimising cross-entropy (log loss).</li>
+</ul>
+
+<h2 id="strategy">Strategy checklist</h2>
+<ol>
+<li>Identify the task: labels → supervised; a number → regression; categories → classification; no labels → unsupervised.</li>
+<li>Training good and test bad → overfitting. Both bad → underfitting.</li>
+<li>Write out the confusion matrix before computing any metric.</li>
+<li>For gradient descent, compute the derivative, then apply w − η·f′(w) one step at a time.</li>
+<li>For parameter counts, use (inputs + 1) × outputs for each layer.</li>
+<li>For trees, compute each child's impurity, then weight it by the child's size.</li>
+</ol>
+<details class="try"><summary>Try it: Model A has precision 0.9, recall 0.5. Model B has precision 0.6, recall 0.8. Which has the higher F1?</summary>
+<p>A: 2·0.45/1.4 ≈ 0.643. B: 2·0.48/1.4 ≈ 0.686. <b>Model B</b>.</p></details>
+<details class="try"><summary>Try it: A neuron with weights (1, 1) and bias −1.5 uses a step function (1 if z &gt; 0). Which logic gate is it?</summary>
+<p>It outputs 1 only for input (1, 1), since 1 + 1 − 1.5 = 0.5 &gt; 0, while (1, 0) gives −0.5. It is an <b>AND</b> gate.</p></details>

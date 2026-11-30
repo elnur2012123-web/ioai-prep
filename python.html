@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python · IOAI Stage 1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="The biggest topic on the test. Every Python question asks what a short program prints, so the skill to practise is tracing code by hand, line by line. Every example on this page can be edited and run in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-topic="py" style="--topic: var(--t-py)">
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html">IOAI <span>Stage 1</span></a><nav class="tabs" aria-label="Topics"><a href="combinatorics.html" style="--topic: var(--t-comb)">Combinatorics</a><a href="probability.html" style="--topic: var(--t-prob)">Probability</a><a href="statistics.html" style="--topic: var(--t-stats)">Statistics</a><a href="logic.html" style="--topic: var(--t-logic)">Logic</a><a href="python.html" style="--topic: var(--t-py)" aria-current="page">Python</a><a href="ai.html" style="--topic: var(--t-ai)">Artificial Intelligence</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+<div class="eyebrow">Topic 5 of 6</div>
+<h1>Python</h1>
+<p class="lead">The biggest topic on the test. Every Python question asks what a short program prints, so the skill to practise is tracing code by hand, line by line. Every example on this page can be edited and run in your browser.</p>
+<div class="facts"><span>72 test questions</span><span>30 easy · 30 medium · 12 hard</span><span>≈ 12 per 50-question test</span></div>
+</section>
+<div class="layout">
+<aside class="toc"><strong>On this page</strong><ol><li><a href="#tracing">How to trace code</a></li><li><a href="#numbers">Numbers and operators</a></li><li><a href="#strings">Strings</a></li><li><a href="#lists">Lists</a></li><li><a href="#aliasing">References, aliasing and copies</a></li><li><a href="#dicts-sets">Dictionaries, sets and tuples</a></li><li><a href="#loops">Loops and range</a></li><li><a href="#comprehensions">List comprehensions</a></li><li><a href="#functions">Functions and recursion</a></li><li><a href="#truthiness">Booleans and truthiness</a></li><li><a href="#errors">Errors you should recognise</a></li><li><a href="#strategy">Strategy checklist</a></li><li><a href="#practice-tests">Practice: test questions</a></li></ol></aside>
+<div class="content">
+<h2 id="tracing">How to trace code</h2>
+<p>Make a small table with one column per variable. Go through the program one line at a time and update the table. Don't guess from what the code "looks like" it does.</p>
+<div class="example"><span class="label">Example · from Variant 1, Q33</span>
+<pre><code>total = 0
+for i in range(1, 10, 3):
+    total += i
+print(total)</code></pre>
+<div class="table-wrap"><table>
+<tr><th>step</th><th>i</th><th>total</th></tr>
+<tr><td>start</td><td>–</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>2</td><td>4</td><td>5</td></tr>
+<tr><td>3</td><td>7</td><td>12</td></tr>
+</table></div>
+<p>range(1, 10, 3) gives 1, 4, 7 (it stops <b>before</b> 10). Output: <b>12</b>.</p>
+</div>
+
+<h2 id="numbers">Numbers and operators</h2>
+<div class="cheat">
+  <div><b>/</b> true division, always a float: 10 / 2 → 5.0</div>
+  <div><b>//</b> floor division, rounds down: 7 // 2 → 3, −7 // 2 → −4</div>
+  <div><b>%</b> remainder: 7 % 2 → 1, −7 % 2 → 1 (same sign as the divisor)</div>
+  <div><b>**</b> power: 2 ** 10 → 1024, 2 ** 3 ** 2 → 2 ** 9 = 512 (right to left)</div>
+</div>
+<p>Order of operations: <code>**</code> first, then unary minus, then <code>* / // %</code>, then <code>+ −</code>, then comparisons, then <code>not</code>, <code>and</code>, <code>or</code>.</p>
+<pre class="run">print(7 // 2 + 7 % 2)      # 3 + 1 = 4
+print(type(10 / 2))        # &lt;class 'float'&gt;
+print(-7 // 2, -7 % 2)     # -4 1
+print(-2 ** 2)             # -4, because ** binds before the minus sign
+print(2 ** 3 ** 2)         # 512
+print(int(3.9), round(2.5), round(3.5))   # 3 2 4  (round() goes to the even number on .5)
+print(0.1 + 0.2 == 0.3)    # False: floats aren't exact
+</pre>
+<div class="trap"><span class="label">Common trap</span>
+<p><code>-2 ** 2</code> is −4, not 4. And <code>round(2.5)</code> is 2 in Python, because ties round to the even number.</p>
+</div>
+
+<h2 id="strings">Strings</h2>
+<p>A string is a sequence of characters. Indexing starts at 0; negative indexes count from the end. Strings are <b>immutable</b>: methods return a new string.</p>
+<pre class="run">s = "intelligence"
+print(len(s))           # 12
+print(s[0], s[-1])      # i e
+print(s[2:5])           # tel   (from index 2 up to, not including, 5)
+print(s[::-1])          # reversed
+print(s[::3])           # every third character: iein
+print("AI" * 3)         # AIAIAI
+print("AI" + str(3))    # AI3   ("AI" + 3 is a TypeError)
+print(s.upper(), s.count("e"), s.find("l"), s.replace("e", "_"))
+print("a,b,,c".split(","))    # ['a', 'b', '', 'c']
+print("-".join(["x", "y", "z"]))
+</pre>
+<h3>Slicing rules</h3>
+<div class="formula">s[start:stop:step]   start is included, stop is excluded
+missing start → beginning (or the end, if step &lt; 0)
+missing stop  → end       (or the beginning, if step &lt; 0)</div>
+<div class="example"><span class="label">Example · from Variant 1, Q48</span>
+<pre><code>def g(s):
+    result = ""
+    for i, ch in enumerate(s):
+        if i % 2 == 0:
+            result = ch + result     # even index: add to the front
+        else:
+            result = result + ch     # odd index: add to the back
+    return result
+print(g("PYTHON"))</code></pre>
+<p>P → "P"; Y → "PY"; T → "TPY"; H → "TPYH"; O → "OTPYH"; N → "OTPYHN". Output: <b>OTPYHN</b>.</p>
+</div>
+
+<h2 id="lists">Lists</h2>
+<pre class="run">x = [10, 20, 30, 40, 50]
+print(x[1:4])        # [20, 30, 40]
+print(x[-2:])        # [40, 50]
+print(x[::2])        # [10, 30, 50]
+
+nums = [3, 1, 4, 1, 5, 9, 2, 6]
+print(sorted(nums)[-3:])   # three largest, in increasing order: [5, 6, 9]
+print(nums)                # sorted() did not change nums
+r = nums.sort()
+print(r, nums)             # None, and nums is now sorted
+
+a = [1, 2]
+a.append([3, 4])     # adds ONE element, which is a list
+print(a, len(a))     # [1, 2, [3, 4]] 3
+b = [1, 2]
+b.extend([3, 4])     # adds each element
+print(b, len(b))     # [1, 2, 3, 4] 4
+print([0] * 3, [1, 2] + [3])
+</pre>
+<div class="trap"><span class="label">Common trap</span>
+<p><code>list.sort()</code> changes the list and returns <code>None</code>. <code>sorted(list)</code> returns a new list and leaves the original alone.</p>
+</div>
+
+<h2 id="aliasing">References, aliasing and copies</h2>
+<p>A variable is a name pointing at an object. <code>b = a</code> does not copy a list; it makes a second name for the <b>same</b> list. <code>a[:]</code>, <code>list(a)</code> and <code>a.copy()</code> make a new list.</p>
+<div class="example"><span class="label">Example · from Variant 1, Q49</span>
+<pre class="run">a = [1, 2, 3]
+b = a          # b is the same list as a
+c = a[:]       # c is a copy
+b.append(4)    # changes the shared list: a and b are [1, 2, 3, 4]
+c.append(5)    # only c: [1, 2, 3, 5]
+a = a + [6]    # + builds a NEW list; a now points to it, b still points to the old one
+print(a, b, c)
+print(len(a) + len(b) + len(c))   # 5 + 4 + 4 = 13
+</pre>
+</div>
+<div class="trap"><span class="label">Common trap</span>
+<p><code>a = a + [6]</code> creates a new list, but <code>a += [6]</code> changes the existing list in place, so b would see it. Also, <code>[[0] * 3] * 3</code> creates three references to the same inner list.</p>
+</div>
+<pre class="run">grid = [[0] * 3] * 3
+grid[0][0] = 9
+print(grid)            # every row changed!
+grid = [[0] * 3 for _ in range(3)]
+grid[0][0] = 9
+print(grid)            # only the first row changed
+</pre>
+
+<h2 id="dicts-sets">Dictionaries, sets and tuples</h2>
+<pre class="run">d = {"a": 1, "b": 2}
+d["c"] = d["a"] + d["b"]     # c = 3
+d["a"] = 10                  # c stays 3: it was computed earlier
+print(sum(d.values()))       # 10 + 2 + 3 = 15
+print(list(d.keys()), d.get("z", 0), "b" in d)
+
+counts = {}
+for ch in "banana":
+    counts[ch] = counts.get(ch, 0) + 1
+print(counts)                # {'b': 1, 'a': 3, 'n': 2}
+
+s = {3, 1, 3, 2, 1}
+print(s, len(s))             # duplicates removed: 3 elements
+print({1, 2, 3} &amp; {2, 3, 4}, {1, 2} | {5})
+
+t = (1, 2, 3)
+x, y, z = t                  # unpacking
+x, y = y, x                  # swap
+print(x, y, z)
+</pre>
+
+<h2 id="loops">Loops and range</h2>
+<div class="formula">range(stop)              0, 1, …, stop−1
+range(start, stop)       start, …, stop−1
+range(start, stop, step) e.g. range(10, 0, -3) → 10, 7, 4, 1</div>
+<pre class="run">for i in range(10, 0, -3):
+    print(i, end=" ")
+print()
+
+for i, ch in enumerate("abc"):
+    print(i, ch)
+
+for name, score in zip(["Ali", "Vali"], [90, 85]):
+    print(name, score)
+
+n, steps = 27, 0
+while n != 1:                  # Collatz: count the steps to reach 1
+    n = n // 2 if n % 2 == 0 else 3 * n + 1
+    steps += 1
+print("steps:", steps)
+
+for i in range(5):
+    if i == 3:
+        break                   # leave the loop
+    if i == 1:
+        continue                # skip to the next i
+    print("i =", i)
+</pre>
+<h3>Nested loops</h3>
+<p>The inner loop runs completely for each value of the outer loop. Count the iterations carefully.</p>
+<pre class="run">count = 0
+for i in range(4):
+    for j in range(i):
+        count += 1          # runs 0 + 1 + 2 + 3 times
+print(count)                # 6
+</pre>
+
+<h2 id="comprehensions">List comprehensions</h2>
+<p>A comprehension is a compact loop that builds a list: <code>[expression for item in iterable if condition]</code>.</p>
+<pre class="run">print([x * x for x in range(6) if x % 2 == 1])     # odd x: 1, 3, 5 → [1, 9, 25]
+print([c for c in "Machine Learning" if c.isupper()])
+print({w: len(w) for w in ["ai", "data", "model"]})
+print([[i * j for j in range(3)] for i in range(3)])
+print(sum(x for x in range(101) if x % 3 == 0))   # 1683
+</pre>
+
+<h2 id="functions">Functions and recursion</h2>
+<p>A function runs only when called. <code>return</code> ends it immediately. Without a return statement a function returns <code>None</code>.</p>
+<div class="example"><span class="label">Example · from Variant 1, Q35 (recursion)</span>
+<pre class="run">def f(n):
+    if n &lt;= 1:
+        return 1
+    return n * f(n - 2)
+print(f(7))     # 7 * 5 * 3 * 1 = 105
+</pre>
+<p>Write the calls out: f(7) = 7·f(5) = 7·5·f(3) = 7·5·3·f(1) = 7·5·3·1 = <b>105</b>.</p>
+</div>
+<pre class="run">def fib(n):
+    return n if n &lt; 2 else fib(n - 1) + fib(n - 2)
+print([fib(i) for i in range(10)])
+
+def greet(name, greeting="Hello"):     # default argument
+    return greeting + ", " + name
+print(greet("Malika"), "|", greet("Bek", "Salom"))
+
+def no_return(x):
+    x * 2
+print(no_return(5))                    # None
+
+x = 10
+def change():
+    x = 99          # a new local x; the global x is not changed
+change()
+print(x)            # 10
+</pre>
+<div class="trap"><span class="label">Common trap</span>
+<p>A mutable default argument is created once and shared between calls:</p>
+</div>
+<pre class="run">def add(item, bag=[]):
+    bag.append(item)
+    return bag
+print(add(1))
+print(add(2))      # [1, 2]: the same list was reused
+</pre>
+
+<h2 id="truthiness">Booleans and truthiness</h2>
+<p>In a condition, these count as False: <code>0</code>, <code>0.0</code>, <code>""</code>, <code>[]</code>, <code>{}</code>, <code>None</code>, <code>False</code>. Everything else counts as True. <code>and</code> / <code>or</code> return one of their operands, not necessarily True/False.</p>
+<pre class="run">print(bool(""), bool(" "), bool([0]))   # False True True
+print(0 or "default")                      # default
+print(3 and 5)                             # 5
+print(True + True + True)                  # 3 (True is 1)
+print(1 &lt; 2 &lt; 3, 3 &gt; 2 &gt; 2)              # chained comparisons: True False
+print(sum([x &gt; 2 for x in [1, 5, 3, 0]]))   # counts how many are &gt; 2: 2
+</pre>
+
+<h2 id="errors">Errors you should recognise</h2>
+<div class="cheat">
+  <div><b>TypeError</b><code>"AI" + 3</code>, calling something that isn't a function</div>
+  <div><b>IndexError</b><code>[1, 2, 3][3]</code>: the last index is 2</div>
+  <div><b>KeyError</b><code>{"a": 1}["b"]</code></div>
+  <div><b>ZeroDivisionError</b><code>5 / 0</code>, <code>5 % 0</code></div>
+  <div><b>NameError</b>using a variable before it exists</div>
+  <div><b>AttributeError</b><code>(5).append(1)</code>, <code>"abc".sort()</code></div>
+</div>
+<pre class="run">for code in ['"AI" + 3', '[1, 2, 3][3]', '{"a": 1}["b"]', '5 / 0']:
+    try:
+        eval(code)
+    except Exception as e:
+        print(code, "→", type(e).__name__)
+</pre>
+
+<h2 id="strategy">Strategy checklist</h2>
+<ol>
+<li>Trace with a variable table. Don't skip iterations.</li>
+<li>Check the end of every range and slice: the stop value is excluded.</li>
+<li>Check whether an operation changes an object in place (append, sort, +=) or creates a new one (+, sorted, slicing).</li>
+<li>Check / versus //, and that / always gives a float.</li>
+<li>For recursion, write out the chain of calls, then multiply or add back up.</li>
+</ol>
+<details class="try"><summary>Try it: what does print([i for i in range(3)] * 2) print?</summary>
+<p><b>[0, 1, 2, 0, 1, 2]</b>. List * int repeats the list.</p></details>
+<details class="try"><summary>Try it: what does print("python"[1:-1:2]) print?</summary>
+<p>Indexes 1 to 4 with step 2: indexes 1 and 3 → "y" and "h": <b>yh</b>.</p></details>
+<h2 id="practice-tests">Practice: test questions</h2>
+<p>All 72 Python questions from the six practice variants, with the official solutions. Pick an answer to check it. Your answers are saved in this browser.</p>
+<div id="practice"></div>
+</div>
+</div>
+<footer class="footer">Built from the IOAI Uzbekistan National Selection Stage 1 practice papers · <a href="index.html">All topics</a></footer>
+</main>
+<script src="assets/practice.js"></script>
+<script src="assets/runner.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!--{"slug":"statistics","topic":"stats","name":"Statistics","lead":"Describing data with a few numbers: its centre, its spread, and how two variables move together. These are the same tools used to explore a dataset before training a model."}-->
+
+<h2 id="centre">Measures of centre</h2>
+<div class="cheat">
+  <div><b>Mean</b>Sum of the values ÷ number of values. Uses every value, so outliers pull it.</div>
+  <div><b>Median</b>The middle value after sorting. With an even count, the mean of the two middle values.</div>
+  <div><b>Mode</b>The most frequent value. A data set can have several modes or none.</div>
+  <div><b>Range</b>Largest − smallest. A measure of spread, not of centre.</div>
+</div>
+<div class="example"><span class="label">Example · from Variant 1</span>
+<p>Data 7, 3, 9, 3, 5, 10. Sorted: 3, 3, 5, 7, 9, 10.</p>
+<ul>
+<li>Mean = 37/6 ≈ 6.17</li>
+<li>Median = (5 + 7)/2 = <b>6</b> (6 values, so average the 3rd and 4th)</li>
+<li>Mode = 3 · Range = 10 − 3 = 7</li>
+</ul>
+</div>
+<div class="trap"><span class="label">Common trap</span>
+<p>Always sort before finding the median. The middle of the unsorted list is meaningless.</p>
+</div>
+<h3>Weighted mean</h3>
+<div class="formula">weighted mean = Σ wᵢ·xᵢ / Σ wᵢ</div>
+<p>80 on a test worth 40% and 90 on a test worth 60%: 0.4·80 + 0.6·90 = 32 + 54 = <b>86</b>.</p>
+
+<h2 id="sum-trick">The sum trick for missing values</h2>
+<p>Most "find the missing number" questions become easy if you switch from means to sums: <b>sum = mean × count</b>.</p>
+<div class="example"><span class="label">Example · from Variant 1</span>
+<p>Five numbers have mean 12, so their sum is 60. After removing one, four numbers have mean 10, so the sum is 40. The removed number is 60 − 40 = <b>20</b>.</p>
+</div>
+<div class="example"><span class="label">Example · a new member joins</span>
+<p>5 friends average 16 years (sum 80). With a sixth friend the average is 17 (sum 102). The new friend is 102 − 80 = <b>22</b>.</p>
+<p>Scores 70, 80, 90, x with mean 85: the sum must be 340, so x = 340 − 240 = <b>100</b>.</p>
+</div>
+<div class="example"><span class="label">Example · from Variant 1, Q45 (making a value as large as possible)</span>
+<p>Five positive integers have mean 7, median 6 and a unique mode of 3. Largest possible maximum?</p>
+<ol>
+<li>Sum = 35. Sorted: a ≤ b ≤ 6 ≤ d ≤ e.</li>
+<li>The mode 3 must appear at least twice, and the only places below the median are a and b, so a = b = 3.</li>
+<li>Then d + e = 35 − 12 = 23. To make e big, make d small. d = 6 would make 6 appear twice, tying the mode, so d ≥ 7.</li>
+<li>d = 7 gives e = <b>16</b>. Data: 3, 3, 6, 7, 16.</li>
+</ol>
+</div>
+
+<h2 id="spread">Spread: variance and standard deviation</h2>
+<p>Variance measures the average squared distance from the mean. Standard deviation (SD) is its square root, so it has the same units as the data.</p>
+<div class="formula">population variance  σ² = Σ (xᵢ − μ)² / n
+sample variance      s² = Σ (xᵢ − x̄)² / (n − 1)
+shortcut             σ² = (mean of the squares) − (mean)²</div>
+<p>Use the population formula (÷ n) unless the question says "sample".</p>
+<div class="example"><span class="label">Example · from Variant 1</span>
+<p>Data 2, 4, 4, 4, 5, 5, 7, 9. Mean = 40/8 = 5.</p>
+<div class="table-wrap"><table>
+<tr><th>x</th><td>2</td><td>4</td><td>4</td><td>4</td><td>5</td><td>5</td><td>7</td><td>9</td></tr>
+<tr><th>x − 5</th><td>−3</td><td>−1</td><td>−1</td><td>−1</td><td>0</td><td>0</td><td>2</td><td>4</td></tr>
+<tr><th>(x − 5)²</th><td>9</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>4</td><td>16</td></tr>
+</table></div>
+<p>Sum of squares = 32. Variance = 32/8 = 4. SD = <b>2</b>.</p>
+</div>
+<div class="example"><span class="label">Example · mean absolute deviation</span>
+<p>For 2, 4, 6, 8, 10 (mean 6), the distances are 4, 2, 0, 2, 4. MAD = 12/5 = <b>2.4</b>. The variance is (16+4+0+4+16)/5 = 8.</p>
+</div>
+<div class="example"><span class="label">Example · adding values to a data set</span>
+<p>5 values have mean 10 and variance 4, so the sum of squared deviations is 5·4 = 20. Add a sixth value equal to 10: the mean stays 10, the squared deviations add 0, and the new variance is 20/6 = <b>10/3</b>.</p>
+<p>If the added values are 8 and 12 instead (two values, mean still 10): the squared deviations become 20 + 4 + 4 = 28 over 7 values, variance <b>4</b>.</p>
+</div>
+<div class="example"><span class="label">Example · minimising the variance</span>
+<p>For which x does 2, 4, 6, x have the smallest variance? Put x at the mean of the others, x = 4. Then the new value adds no spread.</p>
+</div>
+
+<h2 id="transform">Transforming data</h2>
+<p>If every value x is replaced by y = a·x + b:</p>
+<div class="formula">new mean   = a · (old mean) + b         same for the median and mode
+new SD     = |a| · (old SD)             adding b doesn't change spread
+new var    = a² · (old variance)
+new range  = |a| · (old range)</div>
+<div class="example"><span class="label">Examples</span>
+<ul>
+<li>Every value + 5: the mean goes up by 5 and the SD stays the same.</li>
+<li>Variance 4, then ×3 and +5: the new variance is 9·4 = <b>36</b>.</li>
+<li>10 numbers with mean 7 are doubled and decreased by 3: the new mean is 2·7 − 3 = <b>11</b>.</li>
+</ul>
+</div>
+<h3>z-scores</h3>
+<p>A z-score says how many SDs a value is above the mean: z = (x − mean)/SD. After converting a whole data set, its mean is 0 and its SD is 1.</p>
+<div class="example"><span class="label">Example · comparing across tests</span>
+<p>Aziz scored 82 on a test with mean 70 and SD 8: z = 12/8 = 1.5. On another test (mean 60, SD 5), the same z would require 60 + 1.5·5 = 67.5. A higher z means a relatively better result.</p>
+</div>
+<div class="example"><span class="label">Link to AI</span>
+<p>Standardising features this way (z = (x − μ)/σ) is the same "standardization" used in machine learning to put features like age and income on the same scale.</p>
+</div>
+
+<h2 id="outliers">Outliers and the shape of data</h2>
+<ul>
+<li>The <b>mean</b> and the <b>range</b> are strongly affected by an outlier. The <b>median</b> barely moves.</li>
+<li>In data 1, 2, …, 9, 100 the mean is 14.5 but the median is 5.5. Mean − median = 9.</li>
+<li>If the largest of 7 values grows by 100, the median is guaranteed to stay the same, but the mean, range and SD all change.</li>
+</ul>
+<div class="cheat">
+  <div><b>Right-skewed</b>A long tail of big values (incomes, house prices). Mean &gt; median.</div>
+  <div><b>Symmetric</b>Mean ≈ median.</div>
+  <div><b>Left-skewed</b>A long tail of small values. Mean &lt; median.</div>
+</div>
+<p>A data set with mean 20 and median 15 is most likely right-skewed.</p>
+
+<h2 id="correlation">Correlation</h2>
+<p>The correlation coefficient r measures how strongly two variables follow a straight line. It lies between −1 and 1.</p>
+<ul>
+<li>r near 1: as x goes up, y goes up. r near −1: as x goes up, y goes down. r near 0: no linear relationship (there could still be a curved one).</li>
+<li>r has no units. Changing y to a·y + b keeps |r| the same; if a &lt; 0 the sign flips. With r = 0.8 and y → −2y + 5, the new r is <b>−0.8</b>.</li>
+<li>Correlation is not causation: ice-cream sales and drownings are correlated because both rise in summer.</li>
+</ul>
+<h3>Least-squares line</h3>
+<p>Linear regression picks the line that minimises the sum of squared errors. For a line through the origin y = w·x:</p>
+<div class="formula">w = Σ xᵢyᵢ / Σ xᵢ²</div>
+<p>Points (1, 1), (2, 3), (3, 4): w = (1 + 6 + 12)/(1 + 4 + 9) = <b>19/14</b>.</p>
+
+<h2 id="code">Statistics in Python</h2>
+<pre class="run">import statistics as st
+
+data = [2, 4, 4, 4, 5, 5, 7, 9]
+print("mean     ", st.mean(data))
+print("median   ", st.median(data))
+print("mode     ", st.mode(data))
+print("pvariance", st.pvariance(data), " pstdev", st.pstdev(data))   # population (÷ n)
+print("variance ", st.variance(data), " stdev", st.stdev(data))     # sample (÷ n−1)
+
+# transformation y = 3x + 5
+y = [3 * x + 5 for x in data]
+print("new mean", st.mean(y), "new variance", st.pvariance(y))      # 20 and 36
+</pre>
+
+<h2 id="strategy">Strategy checklist</h2>
+<ol>
+<li>Sort the data first.</li>
+<li>For missing values, work with sums (mean × count).</li>
+<li>For "largest possible" questions, make everything else as small as the rules allow.</li>
+<li>For transformations, apply the a·x + b rules instead of recomputing.</li>
+<li>Check whether the question wants population (÷ n) or sample (÷ n − 1) variance.</li>
+</ol>
+<details class="try"><summary>Try it: 3, 5, 7, 9, x has mean equal to median. Find all possible x.</summary>
+<p>Mean = (24 + x)/5. If x ≤ 5 the median is 5: x = 1. If 5 ≤ x ≤ 7 the median is x: (24 + x)/5 = x → x = 6. If x ≥ 7 the median is 7: x = 11. The possible values are 1, 6, 11, with sum <b>18</b>.</p></details>
+<details class="try"><summary>Try it: class of 19 has mean 60; a student with 90 joins. New mean?</summary>
+<p>Sum 19·60 = 1140, plus 90 is 1230, divided by 20 gives <b>61.5</b>.</p></details>

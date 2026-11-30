@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Probability · IOAI Stage 1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="How likely something is, written as a number from 0 to 1. Machine-learning models output probabilities, so this topic connects directly to the AI part of the test.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-topic="prob" style="--topic: var(--t-prob)">
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html">IOAI <span>Stage 1</span></a><nav class="tabs" aria-label="Topics"><a href="combinatorics.html" style="--topic: var(--t-comb)">Combinatorics</a><a href="probability.html" style="--topic: var(--t-prob)" aria-current="page">Probability</a><a href="statistics.html" style="--topic: var(--t-stats)">Statistics</a><a href="logic.html" style="--topic: var(--t-logic)">Logic</a><a href="python.html" style="--topic: var(--t-py)">Python</a><a href="ai.html" style="--topic: var(--t-ai)">Artificial Intelligence</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+<div class="eyebrow">Topic 2 of 6</div>
+<h1>Probability</h1>
+<p class="lead">How likely something is, written as a number from 0 to 1. Machine-learning models output probabilities, so this topic connects directly to the AI part of the test.</p>
+<div class="facts"><span>42 test questions</span><span>12 easy · 18 medium · 12 hard</span><span>≈ 7 per 50-question test</span></div>
+</section>
+<div class="layout">
+<aside class="toc"><strong>On this page</strong><ol><li><a href="#basics">Equally likely outcomes</a></li><li><a href="#rules">Complement, OR, AND</a></li><li><a href="#without-replacement">Drawing without replacement</a></li><li><a href="#conditional">Conditional probability</a></li><li><a href="#bayes">Total probability and Bayes' theorem</a></li><li><a href="#binomial">Repeated trials: the binomial distribution</a></li><li><a href="#expected">Expected value</a></li><li><a href="#simulate">Check answers by simulation</a></li><li><a href="#strategy">Strategy checklist</a></li><li><a href="#practice-tests">Practice: test questions</a></li></ol></aside>
+<div class="content">
+<h2 id="basics">Equally likely outcomes</h2>
+<p>When all outcomes are equally likely:</p>
+<div class="formula">P(event) = (number of favourable outcomes) / (number of all outcomes)</div>
+<p>The hard part is choosing a sample space whose outcomes really are equally likely.</p>
+<div class="example"><span class="label">Example · from Variant 1</span>
+<p>Two fair coins are tossed. What is P(exactly one head)?</p>
+<p>The sample space is {HH, HT, TH, TT}, with 4 equally likely outcomes. HT and TH have exactly one head: P = 2/4 = <b>1/2</b>.</p>
+</div>
+<div class="trap"><span class="label">Common trap</span>
+<p>Writing the outcomes as "0 heads, 1 head, 2 heads" and answering 1/3 is wrong: those three outcomes are not equally likely. Always treat coins and dice as <b>different</b> (coin 1, coin 2), even if they look the same.</p>
+</div>
+<h3>The two-dice table</h3>
+<p>Two dice give 36 equally likely ordered pairs. Learn how many pairs give each sum:</p>
+<div class="table-wrap"><table>
+<tr><th>Sum</th><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+<tr><th>Ways</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td></tr>
+</table></div>
+<p>P(sum = 8) = 5/36. P(sum is prime) = (1 + 2 + 4 + 6 + 2)/36 = 15/36 = 5/12.</p>
+<div class="example"><span class="label">Example · the larger die is exactly 4</span>
+<p>"Max ≤ 4" has 4·4 = 16 pairs, "max ≤ 3" has 9 pairs. So "max = 4" has 16 − 9 = 7 pairs: P = <b>7/36</b>.</p>
+<p>The same trick for four dice: P(largest = 5) = (5/6)⁴ − (4/6)⁴ = (625 − 256)/1296 = <b>41/144</b>.</p>
+</div>
+
+<h2 id="rules">Complement, OR, AND</h2>
+<div class="cheat">
+  <div><b>Complement</b>P(not A) = 1 − P(A)</div>
+  <div><b>OR (addition rule)</b>P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</div>
+  <div><b>AND, independent</b>P(A ∩ B) = P(A) · P(B), only when A and B don't affect each other</div>
+  <div><b>Mutually exclusive</b>A and B can't both happen: P(A ∩ B) = 0, so P(A ∪ B) = P(A) + P(B)</div>
+</div>
+<div class="example"><span class="label">Example · at least one 6</span>
+<p>A die is rolled 3 times. P(no 6) = (5/6)³ = 125/216. P(at least one 6) = 1 − 125/216 = <b>91/216</b>.</p>
+</div>
+<div class="example"><span class="label">Example · independent OR</span>
+<p>A and B are independent with P(A) = 0.3, P(B) = 0.5. P(A ∩ B) = 0.15, so P(A or B) = 0.3 + 0.5 − 0.15 = <b>0.65</b>.</p>
+</div>
+<div class="example"><span class="label">Example · divisible by 4 or 6 (1 to 100)</span>
+<p>Multiples of 4: 25. Of 6: 16. Of both (lcm 12): 8. P = (25 + 16 − 8)/100 = <b>33/100</b>.</p>
+</div>
+<div class="trap"><span class="label">Common trap</span>
+<p>"Independent" and "mutually exclusive" are different. Mutually exclusive events with non-zero probabilities are never independent: if one happens, the other certainly didn't.</p>
+</div>
+
+<h2 id="without-replacement">Drawing without replacement</h2>
+<p>Multiply step by step and update the bag after each draw, or count with combinations. Both give the same answer.</p>
+<div class="example"><span class="label">Example · from Variant 1</span>
+<p>5 red and 3 blue balls; two are drawn without replacement. P(both red)?</p>
+<p>Step by step: 5/8 · 4/7 = 20/56 = <b>5/14</b>.<br>
+With combinations: C(5, 2) / C(8, 2) = 10/28 = 5/14.</p>
+</div>
+<div class="example"><span class="label">Example · exactly 2 red out of 3 drawn</span>
+<p>Bag: 4 red, 6 blue, draw 3. P(exactly 2 red) = C(4, 2)·C(6, 1) / C(10, 3) = 6·6/120 = <b>3/10</b>.</p>
+</div>
+<div class="example"><span class="label">Example · same letter from STATS</span>
+<p>Two letters from S, T, A, T, S. Pairs: C(5, 2) = 10. Same-letter pairs: SS (1) and TT (1). P = <b>2/10 = 1/5</b>.</p>
+</div>
+
+<h2 id="conditional">Conditional probability</h2>
+<p>P(A | B) means "the probability of A, given that we know B happened". We restrict the world to B:</p>
+<div class="formula">P(A | B) = P(A ∩ B) / P(B)          equivalently  P(A ∩ B) = P(B) · P(A | B)</div>
+<div class="example"><span class="label">Example · from Variant 1</span>
+<p>60% of students study Python and 30% study both Python and R. A Python student is chosen. P(also R) = 0.30/0.60 = <b>0.5</b>.</p>
+</div>
+<div class="example"><span class="label">Example · coins with a condition</span>
+<p>Three coins are tossed and at least one shows heads. P(at least two heads)?</p>
+<p>The condition removes TTT and leaves 7 outcomes. At least two heads: HHT, HTH, THH, HHH, so 4 outcomes. P = <b>4/7</b>.</p>
+<p>A family with 3 children, at least one boy: P(all boys) = 1/7 by the same reasoning.</p>
+</div>
+<div class="example"><span class="label">Example · from P(A ∪ B)</span>
+<p>P(A) = 0.5, P(B) = 0.4, P(A ∪ B) = 0.7. Then P(A ∩ B) = 0.5 + 0.4 − 0.7 = 0.2, and P(A | B) = 0.2/0.4 = <b>0.5</b>.</p>
+</div>
+
+<h2 id="bayes">Total probability and Bayes' theorem</h2>
+<p>When an outcome can happen through several routes, add the routes (law of total probability). To reverse a condition, use Bayes' theorem:</p>
+<div class="formula">P(B) = P(B | A)·P(A) + P(B | not A)·P(not A)
+P(A | B) = P(B | A)·P(A) / P(B)</div>
+<p>The easiest way to avoid mistakes is to imagine a concrete population, for example 1000 people.</p>
+<div class="example"><span class="label">Example · from Variant 1, Q44 (medical test)</span>
+<p>5% have a disease. The test detects 80% of sick people and gives a false positive for 10% of healthy people. Someone tests positive. P(sick)?</p>
+<div class="table-wrap"><table>
+<tr><th>Out of 1000 people</th><th>Test positive</th><th>Test negative</th></tr>
+<tr><td>Sick: 50</td><td>40 (80%)</td><td>10</td></tr>
+<tr><td>Healthy: 950</td><td>95 (10%)</td><td>855</td></tr>
+</table></div>
+<p>Positives: 40 + 95 = 135. Of these 40 are sick: P = 40/135 = <b>8/27 ≈ 0.30</b>. Even with a positive test, it's more likely the person is healthy, because the disease is rare.</p>
+</div>
+<div class="example"><span class="label">Example · spam filter (Naive Bayes idea)</span>
+<p>40% of emails are spam. "free" appears in 50% of spam and 10% of non-spam. P(spam | "free") = 0.4·0.5 / (0.4·0.5 + 0.6·0.1) = 0.20/0.26 = <b>10/13</b>.</p>
+</div>
+<div class="example"><span class="label">Example · two boxes</span>
+<p>Box 1: 2 red, 3 blue. Box 2: 4 red, 1 blue. A fair coin picks a box. P(red) = ½·2/5 + ½·4/5 = 3/5. If the ball is red, P(it came from box 2) = (½·4/5)/(3/5) = <b>2/3</b>.</p>
+</div>
+<h3>The Monty Hall problem</h3>
+<p>3 doors, 1 prize. You pick a door; the host, who knows where the prize is, opens another door with no prize and offers a switch. Staying wins with probability 1/3 (your first pick). Switching wins 2/3, because switching wins exactly when your first pick was wrong. With 4 doors and one opened, switching to one of the 2 remaining doors wins with probability (3/4)·(1/2) = 3/8.</p>
+
+<h2 id="binomial">Repeated trials: the binomial distribution</h2>
+<p>n independent trials, each a success with probability p. The probability of exactly k successes:</p>
+<div class="formula">P(X = k) = C(n, k) · pᵏ · (1 − p)ⁿ⁻ᵏ</div>
+<p>C(n, k) counts which trials are the successes; pᵏ(1−p)ⁿ⁻ᵏ is the probability of any one such pattern.</p>
+<div class="example"><span class="label">Example · from Variant 1, Q43</span>
+<p>A coin is tossed 6 times. P(at least 2 heads)? Use the complement: P(0 heads) = 1/64, P(1 head) = 6/64.</p>
+<p>P(at least 2) = 1 − 7/64 = <b>57/64</b>.</p>
+</div>
+<div class="example"><span class="label">Example · no two heads in a row (5 tosses)</span>
+<p>Count the sequences with no "HH". The counts follow Fibonacci numbers: length 1 → 2, length 2 → 3, length 3 → 5, length 4 → 8, length 5 → 13. P = <b>13/32</b>.</p>
+</div>
+
+<h2 id="expected">Expected value</h2>
+<p>The expected value is the long-run average: multiply each value by its probability and add.</p>
+<div class="formula">E[X] = Σ x · P(X = x)        E[aX + b] = a·E[X] + b        E[X + Y] = E[X] + E[Y]  (always)</div>
+<div class="example"><span class="label">Example · a die game</span>
+<p>Roll a die: a 6 wins 10 points, a 4 or 5 wins 3 points, otherwise you win 0. E = 10·(1/6) + 3·(2/6) + 0·(3/6) = 16/6 = <b>8/3</b> points.</p>
+</div>
+<div class="example"><span class="label">Example · linearity (no table needed)</span>
+<p>A die is rolled twice. Expected number of different values? The first roll always gives one new value; the second is new with probability 5/6. E = 1 + 5/6 = <b>11/6</b>.</p>
+</div>
+<div class="example"><span class="label">Example · who rolls the first 6?</span>
+<p>A and B take turns rolling, A first; the first 6 wins. A wins on the 1st, 3rd, 5th, … roll:</p>
+<div class="formula">P(A) = 1/6 + (5/6)²·(1/6) + (5/6)⁴·(1/6) + … = (1/6) / (1 − 25/36) = 6/11</div>
+<p>Shortcut: P(A) = (1/6) + (25/36)·P(A), because after two misses the game restarts.</p>
+</div>
+<div class="example"><span class="label">Example · geometric probability</span>
+<p>A point is chosen uniformly in the square 0 ≤ x, y ≤ 2 (area 4). P(x + y &lt; 1) is the area of the triangle below the line x + y = 1, which is ½, divided by 4: <b>1/8</b>.</p>
+</div>
+
+<h2 id="simulate">Check answers by simulation</h2>
+<p>A simulation repeats the experiment many times and counts how often the event happens. The result should be close to the exact answer.</p>
+<pre class="run">import random
+random.seed(1)
+N = 200_000
+
+# Medical test: P(sick | positive) should be close to 8/27 = 0.296
+pos = sick_and_pos = 0
+for _ in range(N):
+    sick = random.random() &lt; 0.05
+    positive = random.random() &lt; (0.80 if sick else 0.10)
+    if positive:
+        pos += 1
+        sick_and_pos += sick
+print("Bayes:", sick_and_pos / pos, "exact:", 8/27)
+
+# Monty Hall: switching should win about 2/3 of the time
+wins = 0
+for _ in range(N):
+    prize, pick = random.randrange(3), random.randrange(3)
+    wins += (pick != prize)          # switching wins exactly when the first pick was wrong
+print("Monty Hall switch:", wins / N)
+</pre>
+<pre class="run">from fractions import Fraction
+from itertools import product
+# exact answers by listing every outcome
+dice = list(product(range(1, 7), repeat=2))
+print(Fraction(sum(a + b == 8 for a, b in dice), len(dice)))        # 5/36
+four = list(product(range(1, 7), repeat=4))
+print(Fraction(sum(max(r) == 5 for r in four), len(four)))          # 41/144
+</pre>
+
+<h2 id="strategy">Strategy checklist</h2>
+<ol>
+<li>Write the sample space with outcomes that are truly equally likely (label the coins and dice).</li>
+<li>"At least one" → 1 − P(none).</li>
+<li>"Given that…" → shrink the sample space, or use P(A ∩ B)/P(B).</li>
+<li>Two-stage experiments → draw a tree or a table of 1000 people, and add the branches.</li>
+<li>Repeated independent trials → binomial formula.</li>
+<li>Give answers as reduced fractions when the test asks for "a/b".</li>
+</ol>
+<details class="try"><summary>Try it: two different numbers are chosen from 1–10. P(their sum is even)?</summary>
+<p>The sum is even when both are odd or both are even: C(5, 2) + C(5, 2) = 20 pairs out of C(10, 2) = 45. P = <b>4/9</b>.</p></details>
+<details class="try"><summary>Try it: balls are drawn from 3 red, 2 blue until the first blue. P(the first blue comes on draw 3)?</summary>
+<p>Red, red, blue: 3/5 · 2/4 · 2/3 = 12/60 = <b>1/5</b>.</p></details>
+<h2 id="practice-tests">Practice: test questions</h2>
+<p>All 42 Probability questions from the six practice variants, with the official solutions. Pick an answer to check it. Your answers are saved in this browser.</p>
+<div id="practice"></div>
+</div>
+</div>
+<footer class="footer">Built from the IOAI Uzbekistan National Selection Stage 1 practice papers · <a href="index.html">All topics</a></footer>
+</main>
+<script src="assets/practice.js"></script>
+<script src="assets/runner.js"></script>
+</body>
+</html>

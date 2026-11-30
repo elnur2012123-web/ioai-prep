@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Combinatorics · IOAI Stage 1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Counting without listing. Almost every probability question is a counting question in disguise, so this is the foundation for everything else on the test.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-topic="comb" style="--topic: var(--t-comb)">
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html">IOAI <span>Stage 1</span></a><nav class="tabs" aria-label="Topics"><a href="combinatorics.html" style="--topic: var(--t-comb)" aria-current="page">Combinatorics</a><a href="probability.html" style="--topic: var(--t-prob)">Probability</a><a href="statistics.html" style="--topic: var(--t-stats)">Statistics</a><a href="logic.html" style="--topic: var(--t-logic)">Logic</a><a href="python.html" style="--topic: var(--t-py)">Python</a><a href="ai.html" style="--topic: var(--t-ai)">Artificial Intelligence</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+<div class="eyebrow">Topic 1 of 6</div>
+<h1>Combinatorics</h1>
+<p class="lead">Counting without listing. Almost every probability question is a counting question in disguise, so this is the foundation for everything else on the test.</p>
+<div class="facts"><span>45 test questions</span><span>18 easy · 15 medium · 12 hard</span><span>≈ 8 per 50-question test</span></div>
+</section>
+<div class="layout">
+<aside class="toc"><strong>On this page</strong><ol><li><a href="#rules">The two basic rules</a></li><li><a href="#permutations">Permutations: order matters</a></li><li><a href="#combinations">Combinations: order doesn't matter</a></li><li><a href="#complement">Complement counting ("at least one")</a></li><li><a href="#repeated">Arranging letters with repeats</a></li><li><a href="#blocks-gaps">Blocks and gaps</a></li><li><a href="#stars-bars">Stars and bars</a></li><li><a href="#inclusion-exclusion">Inclusion–exclusion</a></li><li><a href="#special">Special sequences to recognise</a></li><li><a href="#check-with-code">Check your answer with code</a></li><li><a href="#strategy">Strategy checklist</a></li><li><a href="#practice-tests">Practice: test questions</a></li></ol></aside>
+<div class="content">
+<h2 id="rules">The two basic rules</h2>
+<p>Every counting technique comes from two rules.</p>
+<div class="cheat">
+  <div><b>Product rule (AND)</b>If a task is done in steps, with <i>a</i> ways for step 1 and <i>b</i> ways for step 2, the whole task can be done in <i>a · b</i> ways.</div>
+  <div><b>Sum rule (OR)</b>If a task can be done in one of several separate cases that don't overlap, add the counts of the cases.</div>
+</div>
+<div class="example"><span class="label">Example · from Variant 1</span>
+<p>A code is 2 digits (0–9, repetition allowed) followed by one letter from {A, B, C}. How many codes?</p>
+<p>Three steps: first digit (10 ways), second digit (10 ways), letter (3 ways). Product rule: 10 · 10 · 3 = <b>300</b>.</p>
+</div>
+<div class="example"><span class="label">Example · sum rule</span>
+<p>How many numbers from 1 to 999 have only odd digits?</p>
+<p>Split into cases by length. 1-digit: 5. 2-digit: 5·5 = 25. 3-digit: 5·5·5 = 125. The cases don't overlap, so add: 5 + 25 + 125 = <b>155</b>.</p>
+</div>
+<p>A good habit: before multiplying, say the steps out loud ("first I choose…, then I choose…"). If the steps depend on each other, count the most restricted position first.</p>
+<div class="example"><span class="label">Example · restricted position first</span>
+<p>How many four-digit numbers with all different digits are divisible by 5?</p>
+<p>The last digit must be 0 or 5, so split into cases.</p>
+<ul>
+<li>Last digit 0: the first digit can be 1–9 (9 ways), then 8, then 7: 9·8·7 = 504.</li>
+<li>Last digit 5: the first digit can't be 0 or 5 (8 ways), then 8 ways for the second (0 is now allowed), then 7: 8·8·7 = 448.</li>
+</ul>
+<p>Total 504 + 448 = <b>952</b>.</p>
+</div>
+
+<h2 id="permutations">Permutations: order matters</h2>
+<p>A <b>permutation</b> is an arrangement where order matters. Arranging all <i>n</i> different objects in a row:</p>
+<div class="formula">n! = n · (n − 1) · (n − 2) · … · 2 · 1        0! = 1</div>
+<p>Arranging only <i>k</i> of the <i>n</i> objects (first place, second place, …):</p>
+<div class="formula">P(n, k) = n · (n − 1) · … · (n − k + 1) = n! / (n − k)!</div>
+<div class="example"><span class="label">Example · from Variant 1</span>
+<p>How many 3-letter arrangements can be made from the letters of MATH, with no letter used twice?</p>
+<p>4 choices for the first letter, 3 for the second, 2 for the third: P(4, 3) = 4·3·2 = <b>24</b>.</p>
+</div>
+<div class="example"><span class="label">Example · roles are ordered</span>
+<p>A captain and vice-captain are chosen from 6 players. The roles are different, so order matters: 6 · 5 = <b>30</b>.</p>
+</div>
+<h3>Circular arrangements</h3>
+<p>Around a round table, rotations of the same seating count as one. Fix one person's seat and arrange the rest:</p>
+<div class="formula">circular arrangements of n people = (n − 1)!</div>
+<p>6 people around a table: 5! = <b>120</b>.</p>
+
+<h2 id="combinations">Combinations: order doesn't matter</h2>
+<p>A <b>combination</b> is a selection where order doesn't matter (a team, a committee, a hand of cards).</p>
+<div class="formula">C(n, k) = n! / (k! · (n − k)!)      also written (n choose k)</div>
+<p>It equals P(n, k) divided by k!, because each group of k objects was counted k! times as ordered arrangements.</p>
+<div class="cheat">
+  <div><b>Symmetry</b>C(n, k) = C(n, n − k). Choosing who is in is the same as choosing who is out.</div>
+  <div><b>Pascal's rule</b>C(n, k) = C(n − 1, k − 1) + C(n − 1, k)</div>
+  <div><b>All subsets</b>A set with n elements has 2ⁿ subsets (each element is in or out).</div>
+  <div><b>Useful values</b>C(n, 2) = n(n−1)/2 · C(10,3) = 120 · C(9,3) = 84 · C(8,4) = 70</div>
+</div>
+<div class="example"><span class="label">Example · handshakes</span>
+<p>7 people, every two shake hands once. A handshake is an unordered pair: C(7, 2) = 21.</p>
+<p>The same idea counts the diagonals of a 12-sided polygon: every pair of vertices gives a segment, C(12, 2) = 66, and 12 of those are sides, so there are <b>54</b> diagonals.</p>
+</div>
+<div class="example"><span class="label">Example · committee with a chair</span>
+<p>A committee of 3 with one chair is formed from 7 people. Choose the 3 people (C(7, 3) = 35), then choose the chair among them (3): 35 · 3 = <b>105</b>.</p>
+</div>
+<div class="example"><span class="label">Example · rectangles in a grid</span>
+<p>How many rectangles are in a 3 × 4 grid of unit squares? A rectangle is fixed by choosing 2 of the 4 horizontal lines and 2 of the 5 vertical lines: C(4, 2) · C(5, 2) = 6 · 10 = <b>60</b>.</p>
+</div>
+<div class="example"><span class="label">Example · digits that strictly decrease</span>
+<p>How many three-digit numbers have strictly decreasing digits (like 950)? Choose any 3 different digits from 0–9; there is exactly one way to write them in decreasing order, and 0 can never be first. So the answer is C(10, 3) = <b>120</b>.</p>
+</div>
+<div class="trap"><span class="label">Common trap</span>
+<p>Ask yourself: "If I swap two chosen items, do I get something different?" If yes, use permutations. If no, use combinations. A team of 2 from 8 students is C(8, 2) = 28, not 8 · 7 = 56.</p>
+</div>
+
+<h2 id="complement">Complement counting ("at least one")</h2>
+<p>When a question says "at least one", it is usually easier to count everything and subtract the cases with none.</p>
+<div class="formula">#(at least one) = #(all) − #(none)</div>
+<div class="example"><span class="label">Example · from Variant 1, Q42</span>
+<p>How many strings of length 5 from {A, B, C} contain at least one A?</p>
+<p>All strings: 3⁵ = 243. Strings with no A use only B and C: 2⁵ = 32. Answer: 243 − 32 = <b>211</b>.</p>
+</div>
+<div class="example"><span class="label">Example · committee with at least one woman</span>
+<p>A committee of 3 from 5 men and 4 women. All committees: C(9, 3) = 84. Only men: C(5, 3) = 10. At least one woman: 84 − 10 = <b>74</b>.</p>
+</div>
+
+<h2 id="repeated">Arranging letters with repeats</h2>
+<p>If some objects are identical, swapping identical ones doesn't create a new arrangement. Divide by the factorial of each repeat count:</p>
+<div class="formula">arrangements = n! / (a! · b! · c! · …)</div>
+<div class="table-wrap"><table>
+<tr><th>Word</th><th>Letters</th><th>Calculation</th><th>Answer</th></tr>
+<tr><td>LEVEL</td><td>5: L×2, E×2, V</td><td>5! / (2! 2!)</td><td>30</td></tr>
+<tr><td>BANANA</td><td>6: A×3, N×2, B</td><td>6! / (3! 2!)</td><td>60</td></tr>
+<tr><td>STATISTICS</td><td>10: S×3, T×3, I×2, A, C</td><td>10! / (3! 3! 2!)</td><td>50 400</td></tr>
+<tr><td>MISSISSIPPI</td><td>11: S×4, I×4, P×2, M</td><td>11! / (4! 4! 2!)</td><td>34 650</td></tr>
+</table></div>
+
+<h2 id="blocks-gaps">Blocks and gaps</h2>
+<h3>"Must be together": glue them into a block</h3>
+<p>Treat the group as a single object, arrange the objects, then arrange the people inside the block.</p>
+<div class="example"><span class="label">Example</span>
+<p>4 boys and 3 girls stand in a row, and the 3 girls must stand together. Glue the girls into one block: now there are 5 objects, 5! = 120 ways. Inside the block the girls can be ordered in 3! = 6 ways. Total 120 · 6 = <b>720</b>.</p>
+<p>4 married couples in 8 chairs with every couple together: 4 blocks, 4! = 24 orders, and each couple can sit in 2 orders: 24 · 2⁴ = <b>384</b>.</p>
+</div>
+<h3>"No two together": place them in the gaps</h3>
+<p>Arrange the other objects first. They create gaps (including both ends). Then choose gaps for the objects that must be separated.</p>
+<div class="example"><span class="label">Example · no two S's adjacent in MISSISSIPPI</span>
+<ol>
+<li>Arrange the 7 non-S letters M, I, I, I, I, P, P: 7! / (4! 2!) = 105 ways.</li>
+<li>These 7 letters create 8 gaps: _ M _ I _ I _ … _.</li>
+<li>Put the 4 S's in 4 different gaps: C(8, 4) = 70.</li>
+</ol>
+<p>Total: 105 · 70 = <b>7350</b>.</p>
+</div>
+<div class="trap"><span class="label">Common trap</span>
+<p>Computing "all − together" for "no two together" is tricky when there are more than two objects, because "not all together" is not the same as "no two together". The gap method avoids this.</p>
+</div>
+
+<h2 id="stars-bars">Stars and bars</h2>
+<p>How many ways can you put <i>n</i> identical items into <i>k</i> different boxes? Picture the items as stars and use k − 1 bars to split them into k groups.</p>
+<div class="formula">boxes may be empty (xᵢ ≥ 0):   C(n + k − 1, k − 1)
+every box gets ≥ 1 (xᵢ ≥ 1):   C(n − 1, k − 1)</div>
+<div class="example"><span class="label">Example · from Variant 1, Q41</span>
+<p>10 identical candies to 4 children, each child at least one. Give each child one candy first (4 used), then share the remaining 6 freely: C(6 + 3, 3) = C(9, 3) = <b>84</b>. Same as C(10 − 1, 4 − 1).</p>
+</div>
+<div class="example"><span class="label">Example · with an upper limit</span>
+<p>How many non-negative solutions does x + y + z = 12 have with x ≤ 5?</p>
+<p>Without the limit: C(14, 2) = 91. Count the bad ones with x ≥ 6: set x = 6 + x′, so x′ + y + z = 6, which has C(8, 2) = 28 solutions. Answer: 91 − 28 = <b>63</b>.</p>
+</div>
+<div class="example"><span class="label">Example · non-decreasing digits</span>
+<p>How many four-digit numbers have digits that never decrease (like 1123)? The first digit is at least 1 and the others are at least as big, so 0 never appears. A number is just a multiset of 4 digits from 1–9 written in order: C(9 + 4 − 1, 4) = C(12, 4) = <b>495</b>.</p>
+</div>
+
+<h2 id="inclusion-exclusion">Inclusion–exclusion</h2>
+<p>To count things that have property A or B, add both and subtract the overlap that was counted twice.</p>
+<div class="formula">|A ∪ B| = |A| + |B| − |A ∩ B|
+|A ∪ B ∪ C| = |A| + |B| + |C| − |A∩B| − |A∩C| − |B∩C| + |A∩B∩C|</div>
+<p>To count multiples of d from 1 to N, use ⌊N / d⌋ (round down).</p>
+<div class="example"><span class="label">Example · from Variant 1, Q46</span>
+<p>How many integers 1–1000 are divisible by 3 or 5, but not by 15?</p>
+<p>Multiples of 3: 333. Of 5: 200. Of 15 (both): 66. Divisible by 3 or 5: 333 + 200 − 66 = 467. Remove those divisible by 15: 467 − 66 = <b>401</b>.</p>
+</div>
+<div class="example"><span class="label">Example · three sets</span>
+<p>How many integers 1–500 are divisible by none of 2, 3, 5?</p>
+<p>|2| = 250, |3| = 166, |5| = 100, |6| = 83, |10| = 50, |15| = 33, |30| = 16.<br>
+Divisible by at least one: 250 + 166 + 100 − 83 − 50 − 33 + 16 = 366. None: 500 − 366 = <b>134</b>.</p>
+</div>
+<div class="example"><span class="label">Example · Venn diagram with people</span>
+<p>40 students: 25 study Python, 18 study R, 7 study neither. So 33 study at least one. 25 + 18 − both = 33, which gives both = <b>10</b>.</p>
+</div>
+
+<h2 id="special">Special sequences to recognise</h2>
+<h3>Derangements (nobody gets their own item)</h3>
+<div class="formula">D(1)=0, D(2)=1, D(3)=2, D(4)=9, D(5)=44, D(6)=265
+D(n) = (n − 1) · (D(n − 1) + D(n − 2))</div>
+<p>Five students get back hats so that nobody has their own: D(5) = <b>44</b>.</p>
+<h3>Recurrences (staircases, tilings, subsets)</h3>
+<p>Think about the <b>last step</b>. To reach step n using jumps of 1, 2 or 3, the last jump came from n−1, n−2 or n−3:</p>
+<div class="formula">f(n) = f(n − 1) + f(n − 2) + f(n − 3),   f(0) = 1, f(1) = 1, f(2) = 2
+f: 1, 1, 2, 4, 7, 13, 24, 44, 81, 149, 274   → 10 steps: 274</div>
+<p>Subsets of {1, …, n} with no two consecutive numbers satisfy g(n) = g(n−1) + g(n−2) (either n is left out, or n is in and n−1 is out). g(1) = 2, g(2) = 3, so g gives Fibonacci numbers: g(10) = <b>144</b>.</p>
+<h3>Counting divisors</h3>
+<p>Write the number as a product of primes: n = p₁^a · p₂^b · …. Each divisor chooses an exponent from 0..a, 0..b, ….</p>
+<div class="formula">number of divisors = (a + 1)(b + 1)…        720 = 2⁴ · 3² · 5 → 5 · 3 · 2 = 30</div>
+<h3>Lattice paths and ±1 walks</h3>
+<p>A path of 6 jumps of +1 or −1 that ends at 0 must have three +1s and three −1s: C(6, 3) = 20 sequences. In general, a sequence with a ups and b downs can be arranged in C(a + b, a) ways.</p>
+
+<h2 id="check-with-code">Check your answer with code</h2>
+<p>On the real test there's no computer, but while practising you can verify any counting answer by brute force. Python's <code>itertools</code> lists the objects directly.</p>
+<pre class="run">from itertools import permutations, combinations, product
+from math import comb, factorial
+
+# MATH, 3 letters, no repeats
+print(len(list(permutations("MATH", 3))))        # 24
+
+# strings of length 5 over ABC with at least one A
+print(sum(1 for s in product("ABC", repeat=5) if "A" in s))   # 211
+
+# MISSISSIPPI with no two S adjacent:
+# choose 4 of the 11 positions for the S's (no two neighbouring),
+# then arrange M, I, I, I, I, P, P in the other 7 positions
+s_spots = sum(1 for p in combinations(range(11), 4)
+              if all(b - a &gt; 1 for a, b in zip(p, p[1:])))
+others = len(set(permutations("MIIIIPP")))
+print(s_spots, others, s_spots * others)                       # 70 105 7350
+</pre>
+<pre class="run">from math import comb
+# stars and bars: 10 candies, 4 children, each at least 1
+count = 0
+for a in range(1, 11):
+    for b in range(1, 11):
+        for c in range(1, 11):
+            d = 10 - a - b - c
+            if d >= 1:
+                count += 1
+print(count, comb(9, 3))   # both 84
+</pre>
+
+<h2 id="strategy">Strategy checklist</h2>
+<ol>
+<li>Does order matter? Permutation or combination.</li>
+<li>Can items repeat? Repetition allowed gives powers such as nᵏ.</li>
+<li>Are the objects identical? Divide by the repeats, or use stars and bars.</li>
+<li>Is there a restriction? Fill the restricted spot first, split into cases, or use a block or gaps.</li>
+<li>Does it say "at least one"? Use the complement.</li>
+<li>Does it say "or"? Use inclusion–exclusion so the overlap isn't counted twice.</li>
+<li>Are the numbers small? Check by listing a smaller version of the problem.</li>
+</ol>
+<details class="try"><summary>Try it: how many ways can 6 people be split into 3 unordered pairs?</summary>
+<p>Choose a partner for person 1 (5 ways), then for the lowest remaining person (3 ways), then the last pair is fixed (1 way): 5 · 3 · 1 = <b>15</b>. Or: 6! / (2!³ · 3!) = 720 / 48 = 15.</p></details>
+<details class="try"><summary>Try it: how many five-digit palindromes are divisible by 5?</summary>
+<p>A palindrome abcba ends in a, and a can't be 0 (it's also the first digit), so a = 5. Then b and c are free: 10 · 10 = <b>100</b>.</p></details>
+<details class="try"><summary>Try it: 10 points, exactly 4 on one line, no other three collinear. How many triangles?</summary>
+<p>All triples: C(10, 3) = 120. Triples on the line don't make a triangle: C(4, 3) = 4. Answer <b>116</b>.</p></details>
+<h2 id="practice-tests">Practice: test questions</h2>
+<p>All 45 Combinatorics questions from the six practice variants, with the official solutions. Pick an answer to check it. Your answers are saved in this browser.</p>
+<div id="practice"></div>
+</div>
+</div>
+<footer class="footer">Built from the IOAI Uzbekistan National Selection Stage 1 practice papers · <a href="index.html">All topics</a></footer>
+</main>
+<script src="assets/practice.js"></script>
+<script src="assets/runner.js"></script>
+</body>
+</html>
