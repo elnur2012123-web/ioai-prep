@@ -48,7 +48,7 @@
 
 <h2 id="gradient-descent">Gradient descent</h2>
 <p>Training means finding weights that make the loss small. Gradient descent repeatedly takes a small step downhill:</p>
-<div class="formula">w_new = w − η · f′(w)          η (eta) = learning rate</div>
+<div class="formula">$$w_{\text{new}} = w - \eta \cdot f'(w)$$<dl class="where"><dt>where</dt><dd>\(w\) is the current weight</dd><dd>\(\eta\) (“eta”) is the learning rate (step size)</dd><dd>\(f'(w)\) is the derivative (slope) of the loss at w</dd></dl></div>
 <div class="example"><span class="label">Example · from Variant 1</span>
 <p>Minimise f(w) = (w − 3)², so f′(w) = 2(w − 3). Start at w = 0 with η = 0.1.</p>
 <ol>
@@ -63,7 +63,7 @@
 <ul>
 <li><b>Learning rate too large</b>: the steps overshoot and the loss can oscillate or diverge.</li>
 <li><b>Too small</b>: training is very slow.</li>
-<li><b>Epoch</b>: one pass over all the training data. With 1000 examples, batches of 50 and 4 epochs there are 1000/50 · 4 = <b>80</b> weight updates.</li>
+<li><b>Epoch</b>: one pass over all the training data. With 1000 examples, batches of 50 and 4 epochs there are \(\dfrac{1000}{50}\) · 4 = <b>80</b> weight updates.</li>
 </ul>
 <pre class="run">def grad_descent(df, w, lr, steps):
     for step in range(1, steps + 1):
@@ -78,19 +78,19 @@ grad_descent(lambda w: 2 * (w - 3), w=0, lr=1.1, steps=5)   # diverges
 
 <h2 id="neurons">Neurons and activation functions</h2>
 <p>A neuron computes a weighted sum of its inputs plus a bias, then applies an activation function:</p>
-<div class="formula">z = w₁x₁ + w₂x₂ + … + b         output = g(z)</div>
+<div class="formula">$$z = w_1 x_1 + w_2 x_2 + \dots + w_n x_n + b, \qquad \text{output} = g(z)$$<dl class="where"><dt>where</dt><dd>\(x_i\) are the inputs</dd><dd>\(w_i\) are the weights</dd><dd>\(b\) is the bias</dd><dd>\(g\) is the activation function</dd></dl></div>
 <div class="table-wrap"><table>
 <tr><th>Activation</th><th>Formula</th><th>Output range</th><th>Key value</th></tr>
 <tr><td>ReLU</td><td>max(0, z)</td><td>[0, ∞)</td><td>ReLU(−3) = 0, ReLU(2) = 2</td></tr>
-<tr><td>Sigmoid</td><td>1 / (1 + e^(−z))</td><td>(0, 1)</td><td>σ(0) = 0.5</td></tr>
-<tr><td>tanh</td><td>(eᶻ − e⁻ᶻ)/(eᶻ + e⁻ᶻ)</td><td>(−1, 1)</td><td>tanh(0) = 0</td></tr>
-<tr><td>Softmax</td><td>e^(zᵢ) / Σ e^(zⱼ)</td><td>probabilities summing to 1</td><td>used for the output of multi-class models</td></tr>
+<tr><td>Sigmoid</td><td>\(\dfrac{1}{1 + e^{-z}}\)</td><td>(0, 1)</td><td>σ(0) = 0.5</td></tr>
+<tr><td>tanh</td><td>\(\dfrac{e^{z} - e^{-z}}{e^{z} + e^{-z}}\)</td><td>(−1, 1)</td><td>tanh(0) = 0</td></tr>
+<tr><td>Softmax</td><td>\(\dfrac{e^{z_i}}{\sum_j e^{z_j}}\)</td><td>probabilities summing to 1</td><td>used for the output of multi-class models</td></tr>
 </table></div>
 <div class="example"><span class="label">Examples</span>
 <ul>
 <li>Weights (2, −1), bias 1, ReLU, input (1, 3): z = 2 − 3 + 1 = 0, output <b>0</b>.</li>
-<li>Softmax of (0, 0, ln 2): e⁰ = 1, 1, and e^(ln 2) = 2. Total 4, so the probabilities are <b>(1/4, 1/4, 1/2)</b>.</li>
-<li>Logistic regression outputs σ(z) = 0.8. Solve 1/(1 + e⁻ᶻ) = 0.8, so e⁻ᶻ = 1/4 and z = <b>ln 4 ≈ 1.386</b>. In general z = ln(p / (1 − p)).</li>
+<li>Softmax of (0, 0, ln 2): e⁰ = 1, 1, and e^(ln 2) = 2. Total 4, so the probabilities are <b>(\(\dfrac{1}{4}\), \(\dfrac{1}{4}\), \(\dfrac{1}{2}\))</b>.</li>
+<li>Logistic regression outputs σ(z) = 0.8. Solve \(\dfrac{1}{1 + e⁻ᶻ}\) = 0.8, so e⁻ᶻ = \(\dfrac{1}{4}\) and z = <b>ln 4 ≈ 1.386</b>. In general z = ln(p / (1 − p)).</li>
 <li>A layer ReLU(Wx + b) with W = [[1, −1], [2, 0]], b = (−2, −3), x = (2, 1): Wx = (1, 4), plus b gives (−1, 1), and ReLU gives <b>(0, 1)</b>.</li>
 </ul>
 </div>
@@ -99,7 +99,7 @@ grad_descent(lambda w: 2 * (w - 3), w=0, lr=1.1, steps=5)   # diverges
 
 <h2 id="parameters">Counting parameters</h2>
 <p>A fully connected layer from n inputs to m neurons has n·m weights and m biases:</p>
-<div class="formula">parameters of one layer = n·m + m = (n + 1)·m</div>
+<div class="formula">$$\text{parameters} = \underbrace{n \cdot m}_{\text{weights}} + \underbrace{m}_{\text{biases}} = (n+1)\,m$$<dl class="where"><dt>where</dt><dd>\(n\) is the number of inputs to the layer</dd><dd>\(m\) is the number of neurons in the layer</dd></dl></div>
 <div class="table-wrap"><table>
 <tr><th>Network</th><th>Calculation</th><th>Total</th></tr>
 <tr><td>4 → 8 → 3</td><td>(4·8 + 8) + (8·3 + 3) = 40 + 27</td><td>67</td></tr>
@@ -130,13 +130,10 @@ print("softmax:", [round(e / sum(exps), 3) for e in exps])
 <tr><th>Actually positive</th><td>TP (true positive)</td><td>FN (false negative, missed)</td></tr>
 <tr><th>Actually negative</th><td>FP (false positive, false alarm)</td><td>TN (true negative)</td></tr>
 </table></div>
-<div class="formula">accuracy  = (TP + TN) / total
-precision = TP / (TP + FP)      of everything predicted positive, how much was right?
-recall    = TP / (TP + FN)      of all real positives, how many did we find?
-F1        = 2 · P · R / (P + R)  harmonic mean of precision and recall</div>
+<div class="formula">$$\text{accuracy} = \frac{TP + TN}{TP + FP + FN + TN}$$$$\text{precision} = \frac{TP}{TP + FP} \qquad \text{recall} = \frac{TP}{TP + FN}$$$$F_1 = \frac{2 \cdot \text{precision} \cdot \text{recall}}{\text{precision} + \text{recall}}$$<p class="fnote">Precision: of everything predicted positive, how much was right? Recall: of all real positives, how many did we find? F1 is their harmonic mean.</p><dl class="where"><dt>where</dt><dd>\(TP\) true positives: positive and predicted positive</dd><dd>\(FP\) false positives: negative but predicted positive</dd><dd>\(FN\) false negatives: positive but predicted negative</dd><dd>\(TN\) true negatives: negative and predicted negative</dd></dl></div>
 <div class="example"><span class="label">Example · from Variant 1</span>
-<p>TP = 40, FP = 10, FN = 20, TN = 30. Precision = 40/50 = <b>0.80</b>. Recall = 40/60 ≈ 0.67. Accuracy = 70/100 = 0.70. F1 = 2·0.8·0.667/1.467 ≈ 0.73.</p>
-<p>Precision 0.6 and recall 0.9: F1 = 2·0.54/1.5 = <b>0.72</b>.</p>
+<p>TP = 40, FP = 10, FN = 20, TN = 30. Precision = \(\dfrac{40}{50}\) = <b>0.80</b>. Recall = \(\dfrac{40}{60}\) ≈ 0.67. Accuracy = \(\dfrac{70}{100}\) = 0.70. F1 = 2·0.8·\(\dfrac{0.667}{1.467}\) ≈ 0.73.</p>
+<p>Precision 0.6 and recall 0.9: F1 = 2·\(\dfrac{0.54}{1.5}\) = <b>0.72</b>.</p>
 </div>
 <div class="trap"><span class="label">The accuracy trap</span>
 <p>If 99% of transactions are legitimate, a model that always says "legitimate" gets 99% accuracy and catches no fraud at all. On imbalanced data, look at precision, recall and F1.</p>
@@ -147,8 +144,8 @@ F1        = 2 · P · R / (P + R)  harmonic mean of precision and recall</div>
 <li>The <b>ROC curve</b> plots the true-positive rate against the false-positive rate for every threshold. <b>AUC</b> is the probability that a random positive gets a higher score than a random negative: 1 is perfect, 0.5 is guessing.</li>
 </ul>
 <h3>Regression metrics</h3>
-<div class="formula">MSE = average of (prediction − truth)²      MAE = average of |prediction − truth|</div>
-<p>Predictions 3, 5, 2 for true values 2, 5, 4: errors 1, 0, −2. MSE = (1 + 0 + 4)/3 = <b>5/3</b>; MAE = 3/3 = 1. Accuracy makes no sense for regression.</p>
+<div class="formula">$$\text{MSE} = \frac{1}{n}\sum_{i=1}^{n} (\hat y_i - y_i)^2 \qquad \text{MAE} = \frac{1}{n}\sum_{i=1}^{n} |\hat y_i - y_i|$$<dl class="where"><dt>where</dt><dd>\(\hat y_i\) (“y-hat”) is the model's prediction for example i</dd><dd>\(y_i\) is the true value</dd><dd>\(n\) is the number of examples</dd></dl></div>
+<p>Predictions 3, 5, 2 for true values 2, 5, 4: errors 1, 0, −2. MSE = \(\dfrac{1 + 0 + 4}{3}\) = <b>\(\dfrac{5}{3}\)</b>; MAE = \(\dfrac{3}{3}\) = 1. Accuracy makes no sense for regression.</p>
 <pre class="run">def metrics(tp, fp, fn, tn):
     p = tp / (tp + fp); r = tp / (tp + fn)
     return dict(accuracy=(tp + tn) / (tp + fp + fn + tn), precision=round(p, 3),
@@ -210,17 +207,14 @@ for it in range(10):
 
 <h2 id="trees">Decision trees: Gini and entropy</h2>
 <p>A decision tree splits the data with yes/no questions. A good split makes the children <b>pure</b> (mostly one class). Purity is measured with:</p>
-<div class="formula">Gini impurity  G = 1 − Σ pᵢ²            0 = pure; 0.5 = 50/50 with two classes
-Entropy        H = −Σ pᵢ · log₂ pᵢ       0 = pure; 1 bit = 50/50 with two classes
-After a split: weighted average = Σ (child size / parent size) · child impurity
-Information gain = parent impurity − weighted child impurity</div>
+<div class="formula">$$G = 1 - \sum_i p_i^2 \qquad H = -\sum_i p_i \log_2 p_i$$$$\text{weighted impurity} = \sum_{\text{children}} \frac{n_{\text{child}}}{n_{\text{parent}}} \cdot \text{impurity}_{\text{child}}$$$$\text{information gain} = \text{impurity}_{\text{parent}} - \text{weighted impurity}$$<dl class="where"><dt>where</dt><dd>\(p_i\) is the fraction of samples in the node that belong to class i</dd><dd>\(G\) is Gini impurity: 0 = pure, 0.5 = 50/50 with two classes</dd><dd>\(H\) is entropy in bits: 0 = pure, 1 = 50/50 with two classes</dd><dd>\(n\) is the number of samples in a node</dd></dl></div>
 <div class="example"><span class="label">Example · from Variant 1, Q50</span>
-<p>Parent: 5 positive, 5 negative (G = 0.5). Left child: 4 positive, 0 negative, so G = 0. Right child: 1 positive, 5 negative, so G = 1 − (1/6)² − (5/6)² = 1 − 26/36 = 10/36 = 5/18.</p>
-<p>Weighted: (4/10)·0 + (6/10)·(5/18) = <b>1/6</b>. The impurity fell from 1/2 to 1/6, so this is a good split.</p>
+<p>Parent: 5 positive, 5 negative (G = 0.5). Left child: 4 positive, 0 negative, so G = 0. Right child: 1 positive, 5 negative, so G = 1 − (\(\dfrac{1}{6}\))² − (\(\dfrac{5}{6}\))² = 1 − \(\dfrac{26}{36}\) = \(\dfrac{10}{36}\) = \(\dfrac{5}{18}\).</p>
+<p>Weighted: (\(\dfrac{4}{10}\))·0 + (\(\dfrac{6}{10}\))·(\(\dfrac{5}{18}\)) = <b>\(\dfrac{1}{6}\)</b>. The impurity fell from \(\dfrac{1}{2}\) to \(\dfrac{1}{6}\), so this is a good split.</p>
 </div>
 <div class="example"><span class="label">More examples</span>
 <ul>
-<li>3 "yes" and 1 "no": G = 1 − (9/16 + 1/16) = <b>3/8</b>.</li>
+<li>3 "yes" and 1 "no": G = 1 − (\(\dfrac{9}{16}\) + \(\dfrac{1}{16}\)) = <b>\(\dfrac{3}{8}\)</b>.</li>
 <li>4 A, 2 B, 2 C: H = −(½ log₂ ½ + 2·¼ log₂ ¼) = 0.5 + 1 = <b>1.5 bits</b>.</li>
 </ul>
 </div>
@@ -245,16 +239,16 @@ print(gini([3, 1]), entropy([4, 2, 2]))                 # 3/8, 1.5
 
 <h2 id="preprocessing">Preparing data</h2>
 <div class="cheat">
-  <div><b>Min-max normalisation</b>x′ = (x − min)/(max − min), giving values in [0, 1]</div>
+  <div><b>Min-max normalisation</b>\(x' = \dfrac{x - x_{\min}}{x_{\max} - x_{\min}}\), giving values in [0, 1]</div>
   <div><b>Standardisation</b>z = (x − mean)/SD, giving mean 0 and SD 1</div>
-  <div><b>One-hot encoding</b>A category such as colour ∈ {red, green, blue} becomes three 0/1 columns</div>
+  <div><b>One-hot encoding</b>A category such as colour ∈ {red, green, blue} becomes three 0-or-1 columns</div>
   <div><b>Missing values</b>Drop the rows, or fill with the mean, median or most common value</div>
 </div>
 <p>Compute these statistics on the training set only, then apply them to the validation and test sets, to avoid leakage.</p>
 
 <h2 id="linear">Linear and logistic regression</h2>
 <ul>
-<li><b>Linear regression</b> predicts a number: ŷ = w·x + b, trained by minimising MSE. A line through the origin fitted to (1, 1), (2, 3), (3, 4) has w = Σxy/Σx² = 19/14.</li>
+<li><b>Linear regression</b> predicts a number: ŷ = w·x + b, trained by minimising MSE. A line through the origin fitted to (1, 1), (2, 3), (3, 4) has w = Σxy/Σx² = \(\dfrac{19}{14}\).</li>
 <li><b>Logistic regression</b> predicts a probability for classification: p = σ(w·x + b). Predict class 1 if p ≥ 0.5, which is the same as z ≥ 0. It is trained by minimising cross-entropy (log loss).</li>
 </ul>
 
@@ -268,6 +262,6 @@ print(gini([3, 1]), entropy([4, 2, 2]))                 # 3/8, 1.5
 <li>For trees, compute each child's impurity, then weight it by the child's size.</li>
 </ol>
 <details class="try"><summary>Try it: Model A has precision 0.9, recall 0.5. Model B has precision 0.6, recall 0.8. Which has the higher F1?</summary>
-<p>A: 2·0.45/1.4 ≈ 0.643. B: 2·0.48/1.4 ≈ 0.686. <b>Model B</b>.</p></details>
+<p>A: 2·\(\dfrac{0.45}{1.4}\) ≈ 0.643. B: 2·\(\dfrac{0.48}{1.4}\) ≈ 0.686. <b>Model B</b>.</p></details>
 <details class="try"><summary>Try it: A neuron with weights (1, 1) and bias −1.5 uses a step function (1 if z &gt; 0). Which logic gate is it?</summary>
 <p>It outputs 1 only for input (1, 1), since 1 + 1 − 1.5 = 0.5 &gt; 0, while (1, 0) gives −0.5. It is an <b>AND</b> gate.</p></details>

@@ -35,13 +35,29 @@
     return !isNaN(a) && !isNaN(b) && Math.abs(a - b) < 1e-9;
   }
 
+  // Turn plain fractions such as 5/36 or (1 + 2)/36 into KaTeX \frac so they display stacked.
+  const SIDE = "(\\((?:[^()]|\\([^()]*\\)){1,60}\\)[²³⁴]?|\\d+(?:\\.\\d+)?!?[²³⁴]?)";
+  const FRAC = new RegExp(SIDE + "\\s?\\/\\s?" + SIDE, "g");
+  const TEXMAP = [["·", " \\cdot "], ["−", "-"], ["²", "^2"], ["³", "^3"], ["⁴", "^4"], ["×", " \\times "], ["…", "\\dots "]];
+  function tex(x) {
+    x = x.trim();
+    if (/^\(.*\)$/.test(x) && x.slice(1, -1).indexOf("(") === -1) x = x.slice(1, -1);
+    TEXMAP.forEach(([a, b]) => { x = x.split(a).join(b); });
+    return x;
+  }
+  function fracify(text) {
+    if (topic === "py" || !text) return text;
+    return text.replace(FRAC, (m, a, b) => "\\(\\dfrac{" + tex(a) + "}{" + tex(b) + "}\\)");
+  }
+
   function qid(q) { return q.v + "-" + q.n; }
 
   function showWhy(card, q) {
     if (card.querySelector(".why")) return;
     const w = el("div", "why");
     const b = el("b", null, "Solution. ");
-    w.append(b, document.createTextNode(q.why));
+    w.append(b, document.createTextNode(fracify(q.why)));
+    if (window.renderMath) window.renderMath(w);
     card.append(w);
   }
 
@@ -50,7 +66,7 @@
     card.id = "q-" + qid(q);
     const meta = el("div", "qmeta");
     meta.append(el("span", null, "Variant " + q.v + " · Q" + q.n), el("span", "lvl", LEVEL[q.pts] || ""), el("span", null, q.pts + " pts"));
-    card.append(meta, el("p", "qtext", q.t));
+    card.append(meta, el("p", "qtext", fracify(q.t)));
     if (q.code) { const pre = el("pre"); pre.append(el("code", null, q.code)); card.append(pre); }
     const prev = saved[qid(q)];
 
@@ -59,7 +75,7 @@
       const buttons = q.opts.map((o, i) => {
         const b = el("button");
         b.type = "button";
-        b.append(el("b", null, "ABCD"[i]), document.createTextNode(o));
+        b.append(el("b", null, "ABCD"[i]), document.createTextNode(fracify(o)));
         b.addEventListener("click", () => answerMc(i));
         opts.append(b);
         return b;
@@ -144,6 +160,7 @@
     );
     if (!qs.length) list.append(el("p", "loadnote", "No questions match these filters."));
     qs.forEach((q) => list.append(renderCard(q)));
+    if (window.renderMath) window.renderMath(list);
     updateScore();
   }
   [vSel, lSel, sSel].forEach((s) => s.addEventListener("change", render));

@@ -52,7 +52,7 @@ print("a,b,,c".split(","))    # ['a', 'b', '', 'c']
 print("-".join(["x", "y", "z"]))
 </pre>
 <h3>Slicing rules</h3>
-<div class="formula">s[start:stop:step]   start is included, stop is excluded
+<div class="formula code">s[start:stop:step]   start is included, stop is excluded
 missing start → beginning (or the end, if step &lt; 0)
 missing stop  → end       (or the beginning, if step &lt; 0)</div>
 <div class="example"><span class="label">Example · from Variant 1, Q48</span>
@@ -139,7 +139,7 @@ print(x, y, z)
 </pre>
 
 <h2 id="loops">Loops and range</h2>
-<div class="formula">range(stop)              0, 1, …, stop−1
+<div class="formula code">range(stop)              0, 1, …, stop−1
 range(start, stop)       start, …, stop−1
 range(start, stop, step) e.g. range(10, 0, -3) → 10, 7, 4, 1</div>
 <pre class="run">for i in range(10, 0, -3):

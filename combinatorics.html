@@ -9,7 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <link rel="stylesheet" href="assets/style.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="assets/math.js"></script>
 </head>
 <body data-topic="comb" style="--topic: var(--t-comb)">
 <header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html">IOAI <span>Stage 1</span></a><nav class="tabs" aria-label="Topics"><a href="combinatorics.html" style="--topic: var(--t-comb)" aria-current="page">Combinatorics</a><a href="probability.html" style="--topic: var(--t-prob)">Probability</a><a href="statistics.html" style="--topic: var(--t-stats)">Statistics</a><a href="logic.html" style="--topic: var(--t-logic)">Logic</a><a href="python.html" style="--topic: var(--t-py)">Python</a><a href="ai.html" style="--topic: var(--t-ai)">Artificial Intelligence</a></nav></div></header>
@@ -50,9 +54,9 @@
 
 <h2 id="permutations">Permutations: order matters</h2>
 <p>A <b>permutation</b> is an arrangement where order matters. Arranging all <i>n</i> different objects in a row:</p>
-<div class="formula">n! = n · (n − 1) · (n − 2) · … · 2 · 1        0! = 1</div>
+<div class="formula">$$n! = n \cdot (n-1) \cdot (n-2) \cdots 2 \cdot 1, \qquad 0! = 1$$<dl class="where"><dt>where</dt><dd>\(n\) is the number of different objects</dd><dd>\(n!\) is read “n factorial”</dd></dl></div>
 <p>Arranging only <i>k</i> of the <i>n</i> objects (first place, second place, …):</p>
-<div class="formula">P(n, k) = n · (n − 1) · … · (n − k + 1) = n! / (n − k)!</div>
+<div class="formula">$$P(n,k) = n(n-1)\cdots(n-k+1) = \frac{n!}{(n-k)!}$$<dl class="where"><dt>where</dt><dd>\(n\) is the number of objects to choose from</dd><dd>\(k\) is how many places you fill, in order</dd></dl></div>
 <div class="example"><span class="label">Example · from Variant 1</span>
 <p>How many 3-letter arrangements can be made from the letters of MATH, with no letter used twice?</p>
 <p>4 choices for the first letter, 3 for the second, 2 for the third: P(4, 3) = 4·3·2 = <b>24</b>.</p>
@@ -62,18 +66,18 @@
 </div>
 <h3>Circular arrangements</h3>
 <p>Around a round table, rotations of the same seating count as one. Fix one person's seat and arrange the rest:</p>
-<div class="formula">circular arrangements of n people = (n − 1)!</div>
+<div class="formula">$$\text{circular arrangements} = (n-1)!$$<dl class="where"><dt>where</dt><dd>\(n\) is the number of people around the table</dd></dl></div>
 <p>6 people around a table: 5! = <b>120</b>.</p>
 
 <h2 id="combinations">Combinations: order doesn't matter</h2>
 <p>A <b>combination</b> is a selection where order doesn't matter (a team, a committee, a hand of cards).</p>
-<div class="formula">C(n, k) = n! / (k! · (n − k)!)      also written (n choose k)</div>
+<div class="formula">$$C(n,k) = \binom{n}{k} = \frac{n!}{k!\,(n-k)!}$$<dl class="where"><dt>where</dt><dd>\(n\) is the number of objects to choose from</dd><dd>\(k\) is how many you choose (order doesn't matter)</dd><dd>\(\binom{n}{k}\) is read “n choose k”</dd></dl></div>
 <p>It equals P(n, k) divided by k!, because each group of k objects was counted k! times as ordered arrangements.</p>
 <div class="cheat">
   <div><b>Symmetry</b>C(n, k) = C(n, n − k). Choosing who is in is the same as choosing who is out.</div>
   <div><b>Pascal's rule</b>C(n, k) = C(n − 1, k − 1) + C(n − 1, k)</div>
   <div><b>All subsets</b>A set with n elements has 2ⁿ subsets (each element is in or out).</div>
-  <div><b>Useful values</b>C(n, 2) = n(n−1)/2 · C(10,3) = 120 · C(9,3) = 84 · C(8,4) = 70</div>
+  <div><b>Useful values</b>C(n, 2) = n\(\dfrac{n-1}{2}\) · C(10,3) = 120 · C(9,3) = 84 · C(8,4) = 70</div>
 </div>
 <div class="example"><span class="label">Example · handshakes</span>
 <p>7 people, every two shake hands once. A handshake is an unordered pair: C(7, 2) = 21.</p>
@@ -94,7 +98,7 @@
 
 <h2 id="complement">Complement counting ("at least one")</h2>
 <p>When a question says "at least one", it is usually easier to count everything and subtract the cases with none.</p>
-<div class="formula">#(at least one) = #(all) − #(none)</div>
+<div class="formula">$$\#(\text{at least one}) = \#(\text{all}) - \#(\text{none})$$<dl class="where"><dt>where</dt><dd>\(\#\) means “the number of”</dd></dl></div>
 <div class="example"><span class="label">Example · from Variant 1, Q42</span>
 <p>How many strings of length 5 from {A, B, C} contain at least one A?</p>
 <p>All strings: 3⁵ = 243. Strings with no A use only B and C: 2⁵ = 32. Answer: 243 − 32 = <b>211</b>.</p>
@@ -105,13 +109,13 @@
 
 <h2 id="repeated">Arranging letters with repeats</h2>
 <p>If some objects are identical, swapping identical ones doesn't create a new arrangement. Divide by the factorial of each repeat count:</p>
-<div class="formula">arrangements = n! / (a! · b! · c! · …)</div>
+<div class="formula">$$\text{arrangements} = \frac{n!}{a!\; b!\; c! \cdots}$$<dl class="where"><dt>where</dt><dd>\(n\) is the total number of letters</dd><dd>\(a, b, c, \dots\) are how many times each repeated letter appears</dd></dl></div>
 <div class="table-wrap"><table>
 <tr><th>Word</th><th>Letters</th><th>Calculation</th><th>Answer</th></tr>
-<tr><td>LEVEL</td><td>5: L×2, E×2, V</td><td>5! / (2! 2!)</td><td>30</td></tr>
-<tr><td>BANANA</td><td>6: A×3, N×2, B</td><td>6! / (3! 2!)</td><td>60</td></tr>
-<tr><td>STATISTICS</td><td>10: S×3, T×3, I×2, A, C</td><td>10! / (3! 3! 2!)</td><td>50 400</td></tr>
-<tr><td>MISSISSIPPI</td><td>11: S×4, I×4, P×2, M</td><td>11! / (4! 4! 2!)</td><td>34 650</td></tr>
+<tr><td>LEVEL</td><td>5: L×2, E×2, V</td><td>\(\dfrac{5!}{2! 2!}\)</td><td>30</td></tr>
+<tr><td>BANANA</td><td>6: A×3, N×2, B</td><td>\(\dfrac{6!}{3! 2!}\)</td><td>60</td></tr>
+<tr><td>STATISTICS</td><td>10: S×3, T×3, I×2, A, C</td><td>\(\dfrac{10!}{3! 3! 2!}\)</td><td>50 400</td></tr>
+<tr><td>MISSISSIPPI</td><td>11: S×4, I×4, P×2, M</td><td>\(\dfrac{11!}{4! 4! 2!}\)</td><td>34 650</td></tr>
 </table></div>
 
 <h2 id="blocks-gaps">Blocks and gaps</h2>
@@ -125,7 +129,7 @@
 <p>Arrange the other objects first. They create gaps (including both ends). Then choose gaps for the objects that must be separated.</p>
 <div class="example"><span class="label">Example · no two S's adjacent in MISSISSIPPI</span>
 <ol>
-<li>Arrange the 7 non-S letters M, I, I, I, I, P, P: 7! / (4! 2!) = 105 ways.</li>
+<li>Arrange the 7 non-S letters M, I, I, I, I, P, P: \(\dfrac{7!}{4! 2!}\) = 105 ways.</li>
 <li>These 7 letters create 8 gaps: _ M _ I _ I _ … _.</li>
 <li>Put the 4 S's in 4 different gaps: C(8, 4) = 70.</li>
 </ol>
@@ -137,8 +141,7 @@
 
 <h2 id="stars-bars">Stars and bars</h2>
 <p>How many ways can you put <i>n</i> identical items into <i>k</i> different boxes? Picture the items as stars and use k − 1 bars to split them into k groups.</p>
-<div class="formula">boxes may be empty (xᵢ ≥ 0):   C(n + k − 1, k − 1)
-every box gets ≥ 1 (xᵢ ≥ 1):   C(n − 1, k − 1)</div>
+<div class="formula">$$x_1 + x_2 + \dots + x_k = n,\ \ x_i \ge 0: \quad \binom{n+k-1}{k-1}$$$$x_1 + x_2 + \dots + x_k = n,\ \ x_i \ge 1: \quad \binom{n-1}{k-1}$$<dl class="where"><dt>where</dt><dd>\(n\) is the number of identical items (stars)</dd><dd>\(k\) is the number of different boxes, so there are k − 1 bars</dd><dd>\(x_i\) is how many items box i gets</dd></dl></div>
 <div class="example"><span class="label">Example · from Variant 1, Q41</span>
 <p>10 identical candies to 4 children, each child at least one. Give each child one candy first (4 used), then share the remaining 6 freely: C(6 + 3, 3) = C(9, 3) = <b>84</b>. Same as C(10 − 1, 4 − 1).</p>
 </div>
@@ -152,8 +155,7 @@ every box gets ≥ 1 (xᵢ ≥ 1):   C(n − 1, k − 1)</div>
 
 <h2 id="inclusion-exclusion">Inclusion–exclusion</h2>
 <p>To count things that have property A or B, add both and subtract the overlap that was counted twice.</p>
-<div class="formula">|A ∪ B| = |A| + |B| − |A ∩ B|
-|A ∪ B ∪ C| = |A| + |B| + |C| − |A∩B| − |A∩C| − |B∩C| + |A∩B∩C|</div>
+<div class="formula">$$|A \cup B| = |A| + |B| - |A \cap B|$$$$|A \cup B \cup C| = |A| + |B| + |C| - |A \cap B| - |A \cap C| - |B \cap C| + |A \cap B \cap C|$$<dl class="where"><dt>where</dt><dd>\(|A|\) is the number of elements in set A</dd><dd>\(A \cup B\) is “A or B” (union)</dd><dd>\(A \cap B\) is “A and B” (intersection)</dd></dl></div>
 <p>To count multiples of d from 1 to N, use ⌊N / d⌋ (round down).</p>
 <div class="example"><span class="label">Example · from Variant 1, Q46</span>
 <p>How many integers 1–1000 are divisible by 3 or 5, but not by 15?</p>
@@ -170,17 +172,15 @@ Divisible by at least one: 250 + 166 + 100 − 83 − 50 − 33 + 16 = 366. None
 
 <h2 id="special">Special sequences to recognise</h2>
 <h3>Derangements (nobody gets their own item)</h3>
-<div class="formula">D(1)=0, D(2)=1, D(3)=2, D(4)=9, D(5)=44, D(6)=265
-D(n) = (n − 1) · (D(n − 1) + D(n − 2))</div>
+<div class="formula">$$D(n) = (n-1)\,\bigl(D(n-1) + D(n-2)\bigr)$$<p class="fnote">D(1) = 0, D(2) = 1, D(3) = 2, D(4) = 9, D(5) = 44, D(6) = 265</p><dl class="where"><dt>where</dt><dd>\(D(n)\) is the number of ways to hand back n items so that nobody gets their own</dd></dl></div>
 <p>Five students get back hats so that nobody has their own: D(5) = <b>44</b>.</p>
 <h3>Recurrences (staircases, tilings, subsets)</h3>
 <p>Think about the <b>last step</b>. To reach step n using jumps of 1, 2 or 3, the last jump came from n−1, n−2 or n−3:</p>
-<div class="formula">f(n) = f(n − 1) + f(n − 2) + f(n − 3),   f(0) = 1, f(1) = 1, f(2) = 2
-f: 1, 1, 2, 4, 7, 13, 24, 44, 81, 149, 274   → 10 steps: 274</div>
+<div class="formula">$$f(n) = f(n-1) + f(n-2) + f(n-3), \qquad f(0)=1,\ f(1)=1,\ f(2)=2$$<p class="fnote">f: 1, 1, 2, 4, 7, 13, 24, 44, 81, 149, 274, so 10 steps can be climbed in 274 ways.</p><dl class="where"><dt>where</dt><dd>\(f(n)\) is the number of ways to climb n steps</dd></dl></div>
 <p>Subsets of {1, …, n} with no two consecutive numbers satisfy g(n) = g(n−1) + g(n−2) (either n is left out, or n is in and n−1 is out). g(1) = 2, g(2) = 3, so g gives Fibonacci numbers: g(10) = <b>144</b>.</p>
 <h3>Counting divisors</h3>
 <p>Write the number as a product of primes: n = p₁^a · p₂^b · …. Each divisor chooses an exponent from 0..a, 0..b, ….</p>
-<div class="formula">number of divisors = (a + 1)(b + 1)…        720 = 2⁴ · 3² · 5 → 5 · 3 · 2 = 30</div>
+<div class="formula">$$n = p_1^{a}\, p_2^{b} \cdots \quad\Longrightarrow\quad \text{number of divisors} = (a+1)(b+1)\cdots$$<p class="fnote">Example: 720 = 2⁴ · 3² · 5¹, so it has (4+1)(2+1)(1+1) = 30 divisors.</p><dl class="where"><dt>where</dt><dd>\(p_1, p_2, \dots\) are the different prime factors of n</dd><dd>\(a, b, \dots\) are their exponents</dd></dl></div>
 <h3>Lattice paths and ±1 walks</h3>
 <p>A path of 6 jumps of +1 or −1 that ends at 0 must have three +1s and three −1s: C(6, 3) = 20 sequences. In general, a sequence with a ups and b downs can be arranged in C(a + b, a) ways.</p>
 
@@ -226,7 +226,7 @@ print(count, comb(9, 3))   # both 84
 <li>Are the numbers small? Check by listing a smaller version of the problem.</li>
 </ol>
 <details class="try"><summary>Try it: how many ways can 6 people be split into 3 unordered pairs?</summary>
-<p>Choose a partner for person 1 (5 ways), then for the lowest remaining person (3 ways), then the last pair is fixed (1 way): 5 · 3 · 1 = <b>15</b>. Or: 6! / (2!³ · 3!) = 720 / 48 = 15.</p></details>
+<p>Choose a partner for person 1 (5 ways), then for the lowest remaining person (3 ways), then the last pair is fixed (1 way): 5 · 3 · 1 = <b>15</b>. Or: \(\dfrac{6!}{2!^3  \cdot  3!}\) = \(\dfrac{720}{48}\) = 15.</p></details>
 <details class="try"><summary>Try it: how many five-digit palindromes are divisible by 5?</summary>
 <p>A palindrome abcba ends in a, and a can't be 0 (it's also the first digit), so a = 5. Then b and c are free: 10 · 10 = <b>100</b>.</p></details>
 <details class="try"><summary>Try it: 10 points, exactly 4 on one line, no other three collinear. How many triangles?</summary>
